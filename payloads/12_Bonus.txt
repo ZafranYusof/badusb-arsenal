@@ -9,7 +9,7 @@ Padam artefak + jejak selepas jalan
 --- excel_addin.txt  (198 bait) ---
 Excel PERSONAL.XLSB (makro auto — perlu langkah)
 
---- git_hook_global.txt  (393 bait) ---
+--- git_hook_global.txt  (653 bait) ---
 Git core.hooksPath global (setiap commit)
 
 --- named_mutex_single.txt  (262 bait) ---

