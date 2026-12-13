@@ -1,10 +1,14 @@
 ==============================================================
-KATEGORI: 11_Input  (12 payload)
+KATEGORI: 11_Input  (13 payload)
 IP default: #IP#   PORT: #PORT#
 ==============================================================
 
---- active_window_list.txt  (1207 bait) ---
+--- active_window_list.txt  (1230 bait) ---
 Senarai tetingkap aktif sekarang (konteks)
+
+--- active_window_list_discord.txt  (1231 bait) ---
+Senarai tetingkap aktif sekarang (konteks) [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
 
 --- clipboard_logger.txt  (1378 bait) ---
 Log clipboard berubah selama 10 minit

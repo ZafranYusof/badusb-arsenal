@@ -1,4 +1,4 @@
-BADUSB PAYLOAD LIBRARY  —  186 payload / 12 kategori
+BADUSB PAYLOAD LIBRARY  —  187 payload / 12 kategori
 ==============================================================
 
 EDIT: #IP# -> IP penyerang, #PORT# -> port listener
@@ -48,8 +48,8 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    vpn_phonebook_discord      Profil VPN: nama + host (teks) dan fail .pbk mentah [DISCORD SIPHON]
 
 03_Exfil.txt  (20)
-   code_repos                 Projek dalaman: git repo, node_modules skip, .env
-   code_repos_discord         Projek dalaman: git repo, node_modules skip, .env [DISCORD SIPHON]
+   code_repos                 Fail konfig projek (.env/package.json) + manifest senarai
+   code_repos_discord         Fail konfig projek (.env/package.json) + manifest senarai [DISCORD SIPHON]
    desktop_snapshot           Desktop + Documents + Downloads (recursive, cap 100MB)
    desktop_snapshot_discord   Desktop + Documents + Downloads (recursive, cap 100MB) [DISCORD SIPHON]
    discord_webhook_exfil      Dokumen -> webhook Discord (sifar server)
@@ -57,8 +57,8 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    documents                  Dokumen dalam Desktop/Documents/Downloads (<20MB)
    email_export               Dump profil Outlook + OST/PST path (admin)
    email_export_discord       Dump profil Outlook + OST/PST path (admin) [DISCORD SIPHON]
-   excel_financial            Buku kerja Excel/CSV sahaja (audit kewangan)
-   excel_financial_discord    Buku kerja Excel/CSV sahaja (audit kewangan) [DISCORD SIPHON]
+   excel_financial            Spreadsheet/CSV + manifest senarai fail
+   excel_financial_discord    Spreadsheet/CSV + manifest senarai fail [DISCORD SIPHON]
    minus_desktop_mirror       Salinan penuh Desktop (semua fail, tanpa tapisan)
    minus_desktop_mirror_discord Salinan penuh Desktop (semua fail, tanpa tapisan) [DISCORD SIPHON]
    onedrive_datamirror        Manifest OneDrive + senarai semua fail awan
@@ -186,8 +186,9 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    speech_greeting            TTS sapaan (SAPI) — perhatian pengguna
    toast_notification         Toast notifikasi Windows asli (tips penipuan)
 
-11_Input.txt  (12)
+11_Input.txt  (13)
    active_window_list         Senarai tetingkap aktif sekarang (konteks)
+   active_window_list_discord Senarai tetingkap aktif sekarang (konteks) [DISCORD SIPHON]
    clipboard_logger           Log clipboard berubah selama 10 minit
    clipboard_logger_discord   Log clipboard berubah selama 10 minit [DISCORD SIPHON]
    clipboard_once             Exfil clipboard semasa sahaja
