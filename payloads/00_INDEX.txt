@@ -1,4 +1,4 @@
-BADUSB PAYLOAD LIBRARY  —  187 payload / 12 kategori
+BADUSB PAYLOAD LIBRARY  —  186 payload / 12 kategori
 ==============================================================
 
 EDIT: #IP# -> IP penyerang, #PORT# -> port listener
@@ -20,33 +20,32 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    usb_history                Rekod USB dipasang (cari backup & kunci)
    usb_history_discord        Rekod USB dipasang (cari backup & kunci) [DISCORD SIPHON]
 
-02_Credential.txt  (26)
+02_Credential.txt  (25)
    bitlocker_keys             Kunci pemulihan BitLocker + status (admin)
    bitlocker_keys_discord     Kunci pemulihan BitLocker + status (admin) [DISCORD SIPHON]
-   browser_passwords          Chrome/Edge/Brave/Firefox: Login Data + Local State + logins.json + key4.db
-   browser_passwords_discord  Chrome/Edge/Brave/Firefox: Login Data + Local State + logins.json + key4.db [DISCORD SIPHON]
-   cloud_cli_tokens           Token AWS / Azure / GCP / gh / npm / docker
-   cmdkey_dump                Simpan kredensial Credential Manager sahaja
-   cmdkey_dump_discord        Simpan kredensial Credential Manager sahaja [DISCORD SIPHON]
+   browser_passwords_plain    Login browser: URL + username/host plaintext
+   cloud_cli_tokens           Token CLI cloud: AWS/gh/docker/gcloud/kube sebagai teks sedia guna
+   cloud_cli_tokens_discord   Token CLI cloud: AWS/gh/docker/gcloud/kube sebagai teks sedia guna [DISCORD SIPHON]
+   cmdkey_dump                Credential Manager: dump nilai plaintext + blob base64
+   cmdkey_dump_discord        Credential Manager: dump nilai plaintext + blob base64 [DISCORD SIPHON]
    dpapi_masterkeys           Master key DPAPI user (nyahsulit fail .pfx/.rdp)
    dpapi_masterkeys_discord   Master key DPAPI user (nyahsulit fail .pfx/.rdp) [DISCORD SIPHON]
-   ntlm_hash_dump             Dump hash SAM/SECURITY/CACHE (perlu admin, offline crack)
-   ntlm_hash_dump             Dump hash SAM/SECURITY/CACHE (perlu admin, offline crack)
-   ntlm_hash_dump             Dump hash SAM/SECURITY/CACHE (perlu admin, offline crack)
-   ntlm_hash_dump_discord     Dump hash SAM/SECURITY/CACHE (perlu admin, offline crack) [DISCORD SIPHON]
-   ntlm_hash_dump_discord     Dump hash SAM/SECURITY/CACHE (perlu admin, offline crack) [DISCORD SIPHON]
-   ntlm_hash_dump_discord     Dump hash SAM/SECURITY/CACHE (perlu admin, offline crack) [DISCORD SIPHON]
-   rdp_autologon              Sejarah RDP, autologon, kredensial tersimpan (admin)
-   rdp_autologon_discord      Sejarah RDP, autologon, kredensial tersimpan (admin) [DISCORD SIPHON]
-   saved_sessions_tokens      Cookie + Local Storage (sesi web tanpa password)
-   saved_sessions_tokens_discord Cookie + Local Storage (sesi web tanpa password) [DISCORD SIPHON]
-   ssh_gpg_keys               Kunci SSH, known_hosts, gpg, config
-   vault_credentials          Fail kredensial: .git-credentials, sftp.json, id_rsa, *.kdbx
-   vault_credentials_discord  Fail kredensial: .git-credentials, sftp.json, id_rsa, *.kdbx [DISCORD SIPHON]
-   vpn_phonebook              Profil VPN + PBK (pulih guna rasdial)
-   vpn_phonebook_discord      Profil VPN + PBK (pulih guna rasdial) [DISCORD SIPHON]
-   wifi_profiles              Semua profil WiFi + kunci plaintext
-   wifi_profiles_discord      Semua profil WiFi + kunci plaintext [DISCORD SIPHON]
+   ntlm_hash_dump             Dump hive SAM/SYSTEM/SECURITY mentah (perlu admin, buka guna secretsdump)
+   ntlm_hash_dump_discord     Dump hive SAM/SYSTEM/SECURITY mentah (perlu admin, buka guna secretsdump) [DISCORD SIPHON]
+   ntlm_hash_text             Hash NTLM sebagai teks sedia crack (format secretsdump, perlu admin)
+   ntlm_hash_text_discord     Hash NTLM sebagai teks sedia crack (format secretsdump, perlu admin) [DISCORD SIPHON]
+   rdp_autologon              Winlogon AutoLogon + RDP: user/domain/host
+   rdp_autologon_discord      Winlogon AutoLogon + RDP: user/domain/host [DISCORD SIPHON]
+   ssh_gpg_keys               SSH: config + known_hosts + senarai kunci (teks) dan fail kunci (zip)
+   ssh_gpg_keys_discord       SSH: config + known_hosts + senarai kunci (teks) dan fail kunci (zip) [DISCORD SIPHON]
+   ssh_key_files              Salinan fail kunci SSH mentah (id_rsa, id_ed25519, gpg)
+   ssh_key_files_discord      Salinan fail kunci SSH mentah (id_rsa, id_ed25519, gpg) [DISCORD SIPHON]
+   vault_credentials          Isi plaintext .git-credentials/.npmrc/.netrc/.pgpass + git remote
+   vault_credentials_discord  Isi plaintext .git-credentials/.npmrc/.netrc/.pgpass + git remote [DISCORD SIPHON]
+   vault_files                Fail kredensial mentah: id_rsa/.kdbx/.ppk
+   vault_files_discord        Fail kredensial mentah: id_rsa/.kdbx/.ppk [DISCORD SIPHON]
+   vpn_phonebook              Profil VPN: nama + host (teks) dan fail .pbk mentah
+   vpn_phonebook_discord      Profil VPN: nama + host (teks) dan fail .pbk mentah [DISCORD SIPHON]
 
 03_Exfil.txt  (20)
    code_repos                 Projek dalaman: git repo, node_modules skip, .env

