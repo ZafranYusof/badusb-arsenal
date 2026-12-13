@@ -33,7 +33,7 @@ Padam sejarah PSReadLine + Run dialog MRU
 --- log_wipe.txt  (153 bait) ---
 Kosongkan log Security/System/App (admin)
 
---- lsass_minidump_ps.txt  (1350 bait) ---
+--- lsass_minidump_ps.txt  (1474 bait) ---
 MiniDump LSASS PowerShell (admin)
 
 --- mark_of_web_remove.txt  (205 bait) ---

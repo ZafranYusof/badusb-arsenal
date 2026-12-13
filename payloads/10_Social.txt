@@ -1,5 +1,5 @@
 ==============================================================
-KATEGORI: 10_Social  (14 payload)
+KATEGORI: 10_Social  (13 payload)
 IP default: #IP#   PORT: #PORT#
 ==============================================================
 
@@ -12,12 +12,8 @@ Gerak kursor sedikit (uji pengawasan)
 --- fake_error_admin.txt  (437 bait) ---
 Palsu ralat 'perlu admin' + minta UAC
 
---- fake_login_box.txt  (1624 bait) ---
+--- fake_login_box.txt  (1755 bait) ---
 Kotak kredensial palsu (mesra korban)
-
---- fake_login_box_discord.txt  (1625 bait) ---
-Kotak kredensial palsu (mesra korban) [DISCORD SIPHON]
-CATATAN: Hantar ke webhook Discord, bukan server
 
 --- fake_login_loop.txt  (731 bait) ---
 Kotak kredensial palsu berulang 3 kali
@@ -31,7 +27,7 @@ Buka halaman login palsu penuh (edge kiosk)
 --- open_decoy_doc.txt  (207 bait) ---
 Buka dokumen umpan selepas serang
 
---- open_webcam_shots.txt  (1222 bait) ---
+--- open_webcam_shots.txt  (1346 bait) ---
 5 gambar webcam via ffmpeg (kalau ada)
 
 --- rename_desktop_files.txt  (242 bait) ---

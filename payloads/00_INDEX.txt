@@ -1,4 +1,4 @@
-BADUSB PAYLOAD LIBRARY  —  187 payload / 12 kategori
+BADUSB PAYLOAD LIBRARY  —  183 payload / 12 kategori
 ==============================================================
 
 EDIT: #IP# -> IP penyerang, #PORT# -> port listener
@@ -20,9 +20,8 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    usb_history                Rekod USB dipasang (cari backup & kunci)
    usb_history_discord        Rekod USB dipasang (cari backup & kunci) [DISCORD SIPHON]
 
-02_Credential.txt  (26)
+02_Credential.txt  (24)
    bitlocker_keys             Kunci pemulihan BitLocker + status (admin)
-   bitlocker_keys_discord     Kunci pemulihan BitLocker + status (admin) [DISCORD SIPHON]
    browser_passwords          Chrome/Edge/Brave/Firefox: Login Data + Local State + logins.json + key4.db
    browser_passwords_discord  Chrome/Edge/Brave/Firefox: Login Data + Local State + logins.json + key4.db [DISCORD SIPHON]
    cloud_cli_tokens           Token AWS / Azure / GCP / gh / npm / docker
@@ -37,7 +36,6 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    ntlm_hash_dump_discord     Dump hash SAM/SECURITY/CACHE (perlu admin, offline crack) [DISCORD SIPHON]
    ntlm_hash_dump_discord     Dump hash SAM/SECURITY/CACHE (perlu admin, offline crack) [DISCORD SIPHON]
    rdp_autologon              Sejarah RDP, autologon, kredensial tersimpan (admin)
-   rdp_autologon_discord      Sejarah RDP, autologon, kredensial tersimpan (admin) [DISCORD SIPHON]
    saved_sessions_tokens      Cookie + Local Storage (sesi web tanpa password)
    saved_sessions_tokens_discord Cookie + Local Storage (sesi web tanpa password) [DISCORD SIPHON]
    ssh_gpg_keys               Kunci SSH, known_hosts, gpg, config
@@ -48,13 +46,12 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    wifi_profiles              Semua profil WiFi + kunci plaintext
    wifi_profiles_discord      Semua profil WiFi + kunci plaintext [DISCORD SIPHON]
 
-03_Exfil.txt  (20)
+03_Exfil.txt  (19)
    code_repos                 Projek dalaman: git repo, node_modules skip, .env
    code_repos_discord         Projek dalaman: git repo, node_modules skip, .env [DISCORD SIPHON]
    desktop_snapshot           Desktop + Documents + Downloads (recursive, cap 100MB)
    desktop_snapshot_discord   Desktop + Documents + Downloads (recursive, cap 100MB) [DISCORD SIPHON]
    discord_webhook_exfil      Dokumen -> webhook Discord (sifar server)
-   discord_webhook_exfil_discord Dokumen -> webhook Discord (sifar server) [DISCORD SIPHON]
    documents                  Dokumen dalam Desktop/Documents/Downloads (<20MB)
    email_export               Dump profil Outlook + OST/PST path (admin)
    email_export_discord       Dump profil Outlook + OST/PST path (admin) [DISCORD SIPHON]
@@ -171,12 +168,11 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    uninstall_av_probe         Senarai AV + produkt + status
    wallpaper_flip             Tukar wallpaper + mesej ransom ringkas
 
-10_Social.txt  (14)
+10_Social.txt  (13)
    beep_pattern               Bunyi bip berkala 30s (ganggu)
    cursor_jiggle              Gerak kursor sedikit (uji pengawasan)
    fake_error_admin           Palsu ralat 'perlu admin' + minta UAC
    fake_login_box             Kotak kredensial palsu (mesra korban)
-   fake_login_box_discord     Kotak kredensial palsu (mesra korban) [DISCORD SIPHON]
    fake_login_loop            Kotak kredensial palsu berulang 3 kali
    flash_taskbar              Kelip ikon taskbar PowerShell
    open_browser_trap          Buka halaman login palsu penuh (edge kiosk)

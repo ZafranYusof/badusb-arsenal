@@ -42,6 +42,6 @@ Kongsi C$ + user backdoor (admin)
 --- vpn_rasdial.txt  (172 bait) ---
 Dial balik profil VPN tersimpan
 
---- wireguard_copy.txt  (1289 bait) ---
+--- wireguard_copy.txt  (1410 bait) ---
 Salin konfigurasi WireGuard/OpenVPN
 
