@@ -15,10 +15,10 @@ Senarai drive terpeta + share boleh tulis
 --- net_use_share.txt  (142 bait) ---
 Pasang share jauh dengan kredensial
 
---- onedrive_share_enum.txt  (1192 bait) ---
+--- onedrive_share_enum.txt  (1253 bait) ---
 Muat turun folder Kongsi dengan saya (OneDrive)
 
---- onedrive_share_enum_discord.txt  (1193 bait) ---
+--- onedrive_share_enum_discord.txt  (1254 bait) ---
 Muat turun folder Kongsi dengan saya (OneDrive) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 

@@ -3,50 +3,50 @@ KATEGORI: 01_Recon  (14 payload)
 IP default: #IP#   PORT: #PORT#
 ==============================================================
 
---- domain_trust_recon.txt  (1250 bait) ---
+--- domain_trust_recon.txt  (1309 bait) ---
 Domain, DC, trust, GPO (admin)
 
---- env_dump.txt  (1092 bait) ---
+--- env_dump.txt  (1153 bait) ---
 Variable persekitaran penuh (path, token, SDK)
 
---- env_dump_discord.txt  (1093 bait) ---
+--- env_dump_discord.txt  (1154 bait) ---
 Variable persekitaran penuh (path, token, SDK) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
---- installed_apps.txt  (1230 bait) ---
+--- installed_apps.txt  (1289 bait) ---
 Senarai aplikasi terpasang (cari software bernilai)
 
---- installed_apps_discord.txt  (1231 bait) ---
+--- installed_apps_discord.txt  (1290 bait) ---
 Senarai aplikasi terpasang (cari software bernilai) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
 --- local_admins.txt  (140 bait) ---
 Senarai admin tempatan + kumpulan RDP
 
---- network_map.txt  (1145 bait) ---
+--- network_map.txt  (1204 bait) ---
 ARP, route, DNS, port listen, share
 
---- network_map_discord.txt  (1146 bait) ---
+--- network_map_discord.txt  (1205 bait) ---
 ARP, route, DNS, port listen, share [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
---- processes_services.txt  (1258 bait) ---
+--- processes_services.txt  (1317 bait) ---
 Proses berjalan + perkhidmatan auto-start
 
---- recent_files.txt  (1197 bait) ---
+--- recent_files.txt  (1256 bait) ---
 50 fail terkini dibuka (petunjuk kerja user)
 
---- recent_files_discord.txt  (1198 bait) ---
+--- recent_files_discord.txt  (1257 bait) ---
 50 fail terkini dibuka (petunjuk kerja user) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
---- sysinfo.txt  (1649 bait) ---
+--- sysinfo.txt  (1708 bait) ---
 Profile host (OS, CPU, RAM, disk, user, AV)
 
---- usb_history.txt  (1174 bait) ---
+--- usb_history.txt  (1233 bait) ---
 Rekod USB dipasang (cari backup & kunci)
 
---- usb_history_discord.txt  (1175 bait) ---
+--- usb_history_discord.txt  (1234 bait) ---
 Rekod USB dipasang (cari backup & kunci) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 

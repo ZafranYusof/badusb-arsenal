@@ -3,28 +3,28 @@ KATEGORI: 11_Input  (12 payload)
 IP default: #IP#   PORT: #PORT#
 ==============================================================
 
---- active_window_list.txt  (1146 bait) ---
+--- active_window_list.txt  (1207 bait) ---
 Senarai tetingkap aktif sekarang (konteks)
 
---- clipboard_logger.txt  (1319 bait) ---
+--- clipboard_logger.txt  (1378 bait) ---
 Log clipboard berubah selama 10 minit
 CATATAN: 10 minit = 120 kitaran 5s. Tambah/mengurang ikut keperluan.
 
---- clipboard_logger_discord.txt  (1320 bait) ---
+--- clipboard_logger_discord.txt  (1379 bait) ---
 Log clipboard berubah selama 10 minit [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
---- clipboard_once.txt  (1177 bait) ---
+--- clipboard_once.txt  (1238 bait) ---
 Exfil clipboard semasa sahaja
 
---- clipboard_once_discord.txt  (1178 bait) ---
+--- clipboard_once_discord.txt  (1239 bait) ---
 Exfil clipboard semasa sahaja [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
---- form_autofill_grab.txt  (1536 bait) ---
+--- form_autofill_grab.txt  (1597 bait) ---
 Tangkap teks borang terbuka (UIAutomation)
 
---- form_autofill_grab_discord.txt  (1537 bait) ---
+--- form_autofill_grab_discord.txt  (1598 bait) ---
 Tangkap teks borang terbuka (UIAutomation) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
@@ -39,10 +39,10 @@ CATATAN: Hook tulen — bukan polling. Tulis ke %TEMP%\k.txt.
 Keylogger + tajuk tetingkap aktif (konteks)
 CATATAN: Rekod tajuk tetingkap sekali — lebih berguna dari sekadar teks.
 
---- screenshot_on_click.txt  (1578 bait) ---
+--- screenshot_on_click.txt  (1639 bait) ---
 Screenshot setiap kali klik (30 tangkapan)
 
---- screenshot_on_click_discord.txt  (1579 bait) ---
+--- screenshot_on_click_discord.txt  (1640 bait) ---
 Screenshot setiap kali klik (30 tangkapan) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
