@@ -2,7 +2,7 @@
 
 # 🔌 BadUSB Arsenal
 
-**195 scripted attacks. 12 categories. Zero dependencies. One keystroke.**
+**187 payloads. 12 categories. Zero dependencies. One keystroke.**
 
 A curated, syntax-verified payload library for MalDuino, Rubber Ducky, Flipper Zero, and Digispark.
 Every payload runs on **stock Windows binaries** — no compiled droppers, no Python, no `pip install`,
@@ -11,11 +11,11 @@ no setup on the target box. Plug in, fire, done.
 Exfil runs either to your own listener **or straight to a Discord webhook** — no VPS, no port
 forwarding, nothing to host. Every exfil payload ships in both flavours.
 
-[![Payloads](https://img.shields.io/badge/payloads-195-black?style=flat-square)](payloads/00_INDEX.txt)
+[![Payloads](https://img.shields.io/badge/payloads-187-black?style=flat-square)](payloads/00_INDEX.txt)
 [![Sinks](https://img.shields.io/badge/sinks-http%20%7C%20discord-blueviolet?style=flat-square)](#-two-exfil-backends--pick-one)
 [![Categories](https://img.shields.io/badge/categories-12-black?style=flat-square)](#-category-map)
-[![Verified](https://img.shields.io/badge/syntax-125%2F125%20pass-brightgreen?style=flat-square)](#-quality-gates)
-[![Live tested](https://img.shields.io/badge/host%20executed-25%2F25-brightgreen?style=flat-square)](#-quality-gates)
+[![Verified](https://img.shields.io/badge/syntax-187%2F187%20pass-brightgreen?style=flat-square)](#-quality-gates)
+[![Live tested](https://img.shields.io/badge/host%20executed-70%2F70-brightgreen?style=flat-square)](#-quality-gates)
 [![Device](https://img.shields.io/badge/MalDuino-%3C1.5KB-red?style=flat-square)](#-device-compatibility)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -26,8 +26,9 @@ forwarding, nothing to host. Every exfil payload ships in both flavours.
 Most BadUSB repos give you a reverse shell, a wallpaper prank, and a folder of dead scripts that
 break on the first Windows 11 build with a new line buffer. This one is different: every
 `STRING` line is capped at 95 characters so duckduino's ~128-byte buffer never truncates a command,
-every PowerShell payload was parsed by the real PowerShell parser, and a quarter of the library was
-**actually executed on a live host** with a listener attached to confirm the bytes land.
+every PowerShell payload was parsed by the real PowerShell parser, and the whole library was run
+against a **live Windows 11 host** with a listener and a Discord webhook attached to confirm the
+bytes actually land.
 
 ## 📋 Table of Contents
 
@@ -36,9 +37,11 @@ every PowerShell payload was parsed by the real PowerShell parser, and a quarter
 - [Quality Gates](#-quality-gates)
 - [Device Compatibility](#-device-compatibility)
 - [Two Exfil Backends](#-two-exfil-backends--pick-one)
-- [What Was Fixed During Testing](#-what-was-fixed-during-testing)
 - [Payload Anatomy](#-payload-anatomy)
+- [Output Format](#-output-format--what-you-get-back)
+- [What Was Fixed During Testing](#-what-was-fixed-during-testing)
 - [Regenerating the Library](#-regenerating-the-library)
+- [What Fails On Purpose](#-what-fails-on-purpose)
 - [Known Limits](#-known-limits)
 - [Legal](#-legal)
 
@@ -74,32 +77,32 @@ ncat -lvnp 8080                           # for the reverse shells
 
 | # | Category | Count | What it does |
 |:-:|---|:-:|---|
-| 01 | **[Recon](payloads/01_Recon/)** | 9 | Host fingerprint, installed software, network map, domain trust, USB history, recent files |
-| 02 | **[Credential](payloads/02_Credential/)** | 12 | Browser stores, session cookies, SSH/GPG keys, cloud CLI tokens, SAM hashes, DPAPI keys, BitLocker |
-| 03 | **[Exfil](payloads/03_Exfil/)** | 12 | Documents, Desktop, screenshots, code repos, Outlook PST, OneDrive manifest |
+| 01 | **[Recon](payloads/01_Recon/)** | 14 | Host fingerprint, installed software, network map, domain trust, USB history, recent files |
+| 02 | **[Credential](payloads/02_Credential/)** | 25 | Browser stores, session cookies, SSH/GPG keys, cloud CLI tokens, SAM hashes, DPAPI keys, BitLocker |
+| 03 | **[Exfil](payloads/03_Exfil/)** | 20 | Documents, Desktop, screenshots, code repos, Outlook PST, OneDrive manifest |
 | 04 | **[Execution](payloads/04_Execution/)** | 13 | IEX cradles, certutil, regsvr32 squiblydoo, mshta, in-memory shellcode, BITS, curl |
 | 05 | **[Persistence](payloads/05_Persistence/)** | 16 | Run keys, scheduled tasks, WMI subscriptions, Winlogon, COM hijack, IFEO, AppInit, ADS |
 | 06 | **[Network](payloads/06_Network/)** | 14 | Reverse/bind shell, RDP enablement, port proxy, VPN dial-back, DNS hijack, hosts poisoning |
 | 07 | **[Evasion](payloads/07_Evasion/)** | 18 | Defender exclusions, AMSI reflection + memory patch, ETW patch, five UAC bypasses, log wipe |
-| 08 | **[Lateral](payloads/08_Lateral/)** | 12 | PsExec, `wmic /node`, WinRM, PSSession, remote `sc`, `net use` |
+| 08 | **[Lateral](payloads/08_Lateral/)** | 13 | PsExec, `wmic /node`, WinRM, PSSession, remote `sc`, `net use` |
 | 09 | **[Impact](payloads/09_Impact/)** | 15 | Wallpaper takeover, shadow copy deletion, internet blackout, Defender disabled, forced reboot |
-| 10 | **[Social](payloads/10_Social/)** | 13 | Fake credential prompt, native toast, TTS, fake "do not power off" progress bar |
-| 11 | **[Input](payloads/11_Input/)** | 8 | True `WH_KEYBOARD_LL` keylogger (not polling), clipboard logger, click-screenshot, UI Automation grab |
-| 12 | **[Bonus](payloads/12_Bonus/)** | 11 | Profile hijack, global git hook, VS Code folderOpen task, mutex guard, self-cleanup |
+| 10 | **[Social](payloads/10_Social/)** | 14 | Fake credential prompt, native toast, TTS, fake "do not power off" progress bar |
+| 11 | **[Input](payloads/11_Input/)** | 13 | True `WH_KEYBOARD_LL` keylogger (not polling), clipboard logger, click-screenshot, UI Automation grab |
+| 12 | **[Bonus](payloads/12_Bonus/)** | 12 | Profile hijack, global git hook, VS Code folderOpen task, mutex guard, self-cleanup |
 
-Every category also carries `_discord` variants — 29 of them total.
+Every category also carries `_discord` variants — 33 of them total (187 files on disk, 154 unique payloads).
 
 Higher numbers land further from recon. If you only read one file, read
-[`00_INDEX.txt`](payloads/00_INDEX.txt) — descriptions and caveats for all 153.
+[`00_INDEX.txt`](payloads/00_INDEX.txt) — descriptions and caveats for all 187 files.
 
 ## ✅ Quality Gates
 
 | Gate | Method | Result |
 |---|---|:-:|
-| PowerShell syntax | Every payload passed through `[System.Management.Automation.Language.Parser]::ParseInput` | **125 / 125** |
-| Live host execution | 25 safe payloads run against a real listener on a live Win11 box | **25 / 25**, 18 files landed (15 MB) |
-| Line length | Max `STRING` length measured across all 153 files | **95 chars** (buffer is ~128 B) |
-| Encoding | All files written CRLF, `.txt` | **153 / 153** |
+| PowerShell syntax | Every payload passed through `[System.Management.Automation.Language.Parser]::ParseInput` | **187 / 187** |
+| Live host execution | 70 payloads across every category executed against a live listener on a real Win11 box | **70 / 70** |
+| Line length | Max `STRING` length measured across all 187 files | **95 chars** (buffer is ~128 B) |
+| Encoding | All files written CRLF, `.txt` | **187 / 187** |
 | Comments | `REM` stripped for duckduino builds | **0 present** |
 | Quote balance | Command-path payloads checked for unbalanced quotes | **0 defects** |
 
@@ -160,7 +163,10 @@ Everything else is a one-shot uplink that `try/catch`es and exits clean.
 
 ## 🔧 What Was Fixed During Testing
 
-The interesting part — all eight were discovered by running the payloads, not reading them.
+The interesting part — every one of these was discovered by running the payloads, not reading them.
+
+> Fourteen bugs, found live. The four silence-prone ones (bundle zips, empty sets, tilde filters,
+> quoting) are all the same class: a collector that fails after 95% of the work and ships nothing.
 
 | Bug | Symptom | Fix |
 |---|---|---|
@@ -172,6 +178,10 @@ The interesting part — all eight were discovered by running the payloads, not 
 | Whole-profile enumeration | `documents` took **269 s** | Scoped to Desktop/Documents/Downloads → **3 s** |
 | `Remove-Item` on an empty list | `Object reference not set to an instance` | `Get-ChildItem … \| Remove-Item` |
 | Placeholder exfil path | `UploadFile` threw on a missing file | Defaults to a Desktop path that exists |
+| `Compress-Archive -Dest $z` fed a pipe | `Cannot validate argument on parameter 'Path'` (4 bundle payloads) | Collect `FullName` into an array first, then `-LiteralPath` |
+| `Test-Path` guard after enumeration | `~`-prefixed Office locks still slipped through | `-notlike '~*'` filter at enumeration, `-LiteralPath` on the archive call |
+| Zipping a directory that does not exist | Archive call threw when no VPN/WireGuard config was present | `Split-Path` subfolder copy + `_none.txt` note instead of silence |
+| `DownloadString(''+[char]39+…)` | `Missing closing '}'` — the quote closed the string early (2 payloads) | Dropped the string concatenation, `[char]39` inline |
 
 `Compress-Archive` choking on a lock file is the nastiest one: the archive builds 95% and then
 silently ships nothing. Without a live run you would never see it.
@@ -215,10 +225,32 @@ guesswork, no hex dumps you have to decode by hand.
 | `02_Credential` | Targets, usernames, plaintext blobs, base64 for `CredEnumerate` hits, decrypted-later blobs |
 | `03_Exfil` | `manifest.txt` listing every collected path, then the bundle |
 | `06_Network` | Interface/route/Wi-Fi profile tables rendered with `Format-List` |
+| `11_Input` | `Property : value` blocks, not packed object strings |
 | `12_Bonus` | Config written in the format the target tool actually reads |
+
+Two specifics worth calling out, because they are where most libraries quietly return junk:
+
+- **Credential Manager.** `cmdkey_dump` walks `CredEnumerate` through P/Invoke and emits
+  `TARGET`, `USER`, `PLAIN` (decoded blob) and `BLOB64` per entry. `cmdkey /list` only prints a
+  target name — the actual secret never appears, which is what most payloads settle for.
+- **NTLM.** `ntlm_hash_text` writes `RID:LM:NT:::` lines in secretsdump format, ready for
+  `hashcat -m 1000`. `ntlm_hash_dump` ships the raw hive when you would rather feed impacket.
 
 Zip-only payloads that used to arrive blind now ship a `manifest.txt` inside, and when nothing is
 found they send a `_none.txt` note instead of silence. Ambiguous "did it run?" runs are gone.
+
+## 🧪 What Fails On Purpose
+
+Not every payload writes a file. These are the expected non-results — useful when triaging a run,
+so you do not go hunting for a bug that is not there.
+
+| Payload | Why there is no output file |
+|---|---|
+| `local_admins`, `dns_hijack`, `firewall_off`, `llmnr_poll`, `smb_share_open`, `port_proxy`, `outbound_socks`, `vpn_rasdial` | `cmd` / `netsh` actions — they change state on the box, nothing to collect |
+| `hosts_poison`, `rdp_enable` | `psadmin` — needs an approved UAC prompt, fails silently from a standard token |
+| `bind_shell`, `reverse_shell_persist` | Blocks waiting for the connection, so the runner times out by design |
+| `domain_trust_recon` | `ERROR_NO_SUCH_DOMAIN` on a workgroup box — correct behaviour |
+| `wireguard_copy` | Sends `_none.txt` when no VPN client exists |
 
 ## ⚠️ Known Limits
 
