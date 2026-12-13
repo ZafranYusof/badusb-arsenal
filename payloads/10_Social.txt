@@ -1,5 +1,5 @@
 ==============================================================
-KATEGORI: 10_Social  (15 payload)
+KATEGORI: 10_Social  (14 payload)
 IP default: #IP#   PORT: #PORT#
 ==============================================================
 
@@ -31,12 +31,8 @@ Buka halaman login palsu penuh (edge kiosk)
 --- open_decoy_doc.txt  (207 bait) ---
 Buka dokumen umpan selepas serang
 
---- open_webcam_shots.txt  (1181 bait) ---
+--- open_webcam_shots.txt  (1222 bait) ---
 5 gambar webcam via ffmpeg (kalau ada)
-
---- open_webcam_shots_discord.txt  (1182 bait) ---
-5 gambar webcam via ffmpeg (kalau ada) [DISCORD SIPHON]
-CATATAN: Hantar ke webhook Discord, bukan server
 
 --- rename_desktop_files.txt  (242 bait) ---
 Kacau nama fail Desktop (kecil)

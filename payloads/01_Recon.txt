@@ -6,10 +6,10 @@ IP default: #IP#   PORT: #PORT#
 --- domain_trust_recon.txt  (1123 bait) ---
 Domain, DC, trust, GPO (admin)
 
---- env_dump.txt  (975 bait) ---
+--- env_dump.txt  (977 bait) ---
 Variable persekitaran penuh (path, token, SDK)
 
---- env_dump_discord.txt  (976 bait) ---
+--- env_dump_discord.txt  (978 bait) ---
 Variable persekitaran penuh (path, token, SDK) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 

