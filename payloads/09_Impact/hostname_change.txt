@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c wmic computersystem where name="%COMPUTERNAME%" call rename name="WS-CLIENT"
+ENTER
+DELAY 2500
+ALT y

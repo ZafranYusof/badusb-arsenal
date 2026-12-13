@@ -1,0 +1,183 @@
+BADUSB PAYLOAD LIBRARY  —  153 payload / 12 kategori
+==============================================================
+
+EDIT: #IP# -> IP penyerang, #PORT# -> port listener
+Guna: cari-ganti 2 nilai ni sebelum flash.
+
+01_Recon.txt  (9)
+   domain_trust_recon         Domain, DC, trust, GPO (admin)
+   env_dump                   Variable persekitaran penuh (path, token, SDK)
+   installed_apps             Senarai aplikasi terpasang (cari software bernilai)
+   local_admins               Senarai admin tempatan + kumpulan RDP
+   network_map                ARP, route, DNS, port listen, share
+   processes_services         Proses berjalan + perkhidmatan auto-start
+   recent_files               50 fail terkini dibuka (petunjuk kerja user)
+   sysinfo                    Profile host (OS, CPU, RAM, disk, user, AV)
+   usb_history                Rekod USB dipasang (cari backup & kunci)
+
+02_Credential.txt  (12)
+   bitlocker_keys             Kunci pemulihan BitLocker + status (admin)
+   browser_passwords          Chrome/Edge/Brave/Firefox: Login Data + Local State + logins.json + key4.db
+   cloud_cli_tokens           Token AWS / Azure / GCP / gh / npm / docker
+   cmdkey_dump                Simpan kredensial Credential Manager sahaja
+   dpapi_masterkeys           Master key DPAPI user (nyahsulit fail .pfx/.rdp)
+   ntlm_hash_dump             Dump hash SAM/SECURITY/CACHE (perlu admin, offline crack)
+   rdp_autologon              Sejarah RDP, autologon, kredensial tersimpan (admin)
+   saved_sessions_tokens      Cookie + Local Storage (sesi web tanpa password)
+   ssh_gpg_keys               Kunci SSH, known_hosts, gpg, config
+   vault_credentials          Fail kredensial: .git-credentials, sftp.json, id_rsa, *.kdbx
+   vpn_phonebook              Profil VPN + PBK (pulih guna rasdial)
+   wifi_profiles              Semua profil WiFi + kunci plaintext
+
+03_Exfil.txt  (12)
+   code_repos                 Projek dalaman: git repo, node_modules skip, .env
+   desktop_snapshot           Desktop + Documents + Downloads (recursive, cap 100MB)
+   discord_webhook_exfil      Exfil guna webhook Discord (tiada server)
+   documents                  Dokumen dalam Desktop/Documents/Downloads (<20MB)
+   email_export               Dump profil Outlook + OST/PST path (admin)
+   excel_financial            Buku kerja Excel/CSV sahaja (audit kewangan)
+   minus_desktop_mirror       Salinan penuh Desktop (semua fail, tanpa tapisan)
+   onedrive_datamirror        Manifest OneDrive + senarai semua fail awan
+   outlook_pst_copy           Salin fail .ost/.pst (mail penuh)
+   screenshot                 Screenshot skrin penuh sekarang
+   screenshot_loop            10 screenshot setiap 5 saat
+   single_file                Exfil satu fail tertentu (tukar path)
+
+04_Execution.txt  (13)
+   bitsadmin_download         Bitsadmin transfer (legasi, masih jalan)
+   certutil_decode            Certutil -urlcache + decode base64
+   curl_download              Curl.exe Windows bawaan
+   download_run_exe           Muat turun & jalankan EXE senyap
+   download_run_msi           Muat turun & pasang MSI senyap
+   explorer_child             Start proses sebagai anak explorer (parent sah)
+   iex_remote                 Cradle IEX — SEMUA logik server-side (s.ps1)
+   mshta_hta                  Jalankan HTA remote (bypass AMSI kerap)
+   regsvr32_scrobj            Regsvr32 /i:http (Squiblydoo)
+   run_buffer_shellcode       Shellcode base64 -> VirtualAlloc -> CreateThread
+   rundll32_shellcode         Rundll32 + DLL remote
+   schtasks_onelogon          Daftar task ONLOGON jalankan stager
+   wmiprvse_run               Lari via wmic process call create (parent lain)
+
+05_Persistence.txt  (16)
+   appinit_dlls               AppInit_DLLs (muat dalam setiap proses GUI)
+   com_hijack_hkcu            COM hijack HKCU (proses sah muat payload)
+   ifeo_debugger              IFEO debugger pada calc.exe (lari bila app dibuka)
+   logon_script_gpo           Login script per-user (admin)
+   ntfs_ads_launcher          Under-key ADS persist (sukar dibuang)
+   print_processor            Print processor registry persist (admin)
+   run_key_hkcu               Run key HKCU (tiada admin)
+   run_key_hklm               Run key HKLM (semua user, admin)
+   runonce_clean              RunOnce — jalan sekali, padam diri
+   schtask_boot_system        Task boot sebagai SYSTEM (aras tinggi)
+   schtask_minute             Task setiap 5 minit (watchdog ringkas)
+   shell_startup_key          Logon script via UserInitMprLogonScript (HKLM)
+   startup_bat                Startup .bat + attrib hidden
+   startup_folder_lnk         Drop .lnk dalam Startup user
+   winlogon_shell             Winlogon Userinit tambahan (sangat tahan, admin)
+   wmi_event_subscription     Langganan WMI 60s (persist tak nampak)
+
+06_Network.txt  (14)
+   bind_shell                 Bind shell port #PORT# (ncat IP #PORT#)
+   dns_hijack                 Tukar DNS ke penyerang (admin)
+   firewall_off               Matikan firewall semua profil (admin)
+   hosts_poison               Suntik entri hosts (redirect domain)
+   llmnr_poll                 Senarai responder LLMNR/NBT via ARP sweep
+   outbound_socks             Socks5 relay via ssh (perlu sshd) ?
+   port_proxy                 Port proxy TCP #PORT# (relay, admin)
+   rdp_backdoor_user          Tambah user tersembunyi + RDP admin group (admin)
+   rdp_enable                 Hidupkan RDP + NLA off (admin, admin)
+   reverse_shell              Reverse shell TCP PowerShell (ncat -lvnp #PORT#)
+   reverse_shell_persist      Reverse shell + loop sambung semula 30s
+   smb_share_open             Kongsi C$ + user backdoor (admin)
+   vpn_rasdial                Dial balik profil VPN tersimpan
+   wireguard_copy             Salin konfigurasi WireGuard/OpenVPN
+
+07_Evasion.txt  (18)
+   amsi_bypass_reflection     AMSI bypass refleksi (classic)
+   amsi_patch_memory          Patch amsi.dll AmsiScanBuffer dalam memori
+   applocker_bypass           Lari dari folder AppLocker-writable
+   constrained_lang_off       Buang ConstrainedLanguage mode
+   defender_exclusion         Tambah exclusion Defender path (admin)
+   defender_off               Matikan realtime monitoring (admin)
+   etw_patch                  Patch EtwEventWrite (kurang telemetri)
+   execution_policy           Longgar ExecutionPolicy 5 skop
+   history_wipe               Padam sejarah PSReadLine + Run dialog MRU
+   log_wipe                   Kosongkan log Security/System/App (admin)
+   lsass_minidump_ps          MiniDump LSASS PowerShell (admin)
+   mark_of_web_remove         Buang Zone.Identifier (MOTW) dari Downloads
+   powershell_v2              Lari guna PS v2 (kurang logging)
+   uac_bypass_computerdefaults UAC bypass computerdefaults
+   uac_bypass_eventvwr        UAC bypass eventvwr (mscfile hijack)
+   uac_bypass_fodhelper       UAC bypass FodHelper (auto-elevate)
+   uac_bypass_sdclt           UAC bypass sdclt (COM hijack)
+   uac_bypass_silentcleanup   UAC bypass SilentCleanup (schtask)
+
+08_Lateral.txt  (12)
+   admin_share_spray          Cuba share admin host senarai
+   arp_new_hosts              Kesan host baru dalam segmen (arp cache)
+   mapped_drives_enum         Senarai drive terpeta + share boleh tulis
+   net_use_share              Pasang share jauh dengan kredensial
+   onedrive_share_enum        Muat turun folder Kongsi dengan saya (OneDrive)
+   printnightmare_probe       Semak print spooler + driver (PrintNightmare)
+   psexec_remote              PsExec ke host jauh (admin domain)
+   pssession_invoke           New-PSSession + Invoke-Command (PowerShell remoting)
+   rdp_connect_stored         Sambung RDP guna kredensial tersimpan (mstsc /restrictedAdmin)
+   sc_remote_service          Buat servis jauh via sc.exe
+   winrs_remote               WinRM remote shell arahan
+   wmic_remote                Wmic /node jauh (kredensial domain)
+
+09_Impact.txt  (15)
+   block_internet             Sekat keluar internet semua profil (admin)
+   concat_all_users           Senarai semua user tempatan + kumpulan
+   delete_shadow_copies       Padam shadow copy (rantai backup putus)
+   disable_services           Matikan Defender & Update (admin)
+   eula_change                Tukar EULA logon (mesej custom)
+   fake_update_screen         Skrin 'Windows Update' palsu penuh (delay)
+   hide_user_profile          Sembunyi profil user backdoor dari skrin logon
+   hostname_change            Tukar nama host (admin, perlu reboot)
+   locked_screen_msg          Mesej legal notice sebelum logon (admin)
+   password_policy_read       Baca polisi password domain (admin)
+   printer_trap               Tukar default printer ke PDF + auto-print?
+   scheduled_shutdown         Jadual shutdown 5 minit (admin)
+   time_change                Tukar masa/zona (kacau log & MFA)
+   uninstall_av_probe         Senarai AV + produkt + status
+   wallpaper_flip             Tukar wallpaper + mesej ransom ringkas
+
+10_Social.txt  (13)
+   beep_pattern               Bunyi bip berkala 30s (ganggu)
+   cursor_jiggle              Gerak kursor sedikit (uji pengawasan)
+   fake_error_admin           Palsu ralat 'perlu admin' + minta UAC
+   fake_login_box             Kotak kredensial palsu (mesra korban)
+   fake_login_loop            Kotak kredensial palsu berulang 3 kali
+   flash_taskbar              Kelip ikon taskbar PowerShell
+   open_browser_trap          Buka halaman login palsu penuh (edge kiosk)
+   open_decoy_doc             Buka dokumen umpan selepas serang
+   open_webcam_shots          5 gambar webcam via ffmpeg (kalau ada)
+   rename_desktop_files       Kacau nama fail Desktop (kecil)
+   shutdown_fake_progress     PROGRESS palsu 'Jangan matikan' 60s
+   speech_greeting            TTS sapaan (SAPI) — perhatian pengguna
+   toast_notification         Toast notifikasi Windows asli (tips penipuan)
+
+11_Input.txt  (8)
+   active_window_list         Senarai tetingkap aktif sekarang (konteks)
+   clipboard_logger           Log clipboard berubah selama 10 minit
+   clipboard_once             Exfil clipboard semasa sahaja
+   form_autofill_grab         Tangkap teks borang terbuka (UIAutomation)
+   keylogger_autostart        Keylogger + startup persist + exfil 60s
+   keylogger_cs               Keylogger C# WH_KEYBOARD_LL (hook sebenar, tepat)
+   keylogger_window_title     Keylogger + tajuk tetingkap aktif (konteks)
+   screenshot_on_click        Screenshot setiap kali klik (30 tangkapan)
+
+12_Bonus.txt  (11)
+   cleanup_self               Padam artefak + jejak selepas jalan
+   excel_addin                Excel PERSONAL.XLSB (makro auto — perlu langkah)
+   git_hook_global            Git core.hooksPath global (setiap commit)
+   named_mutex_single         Task dengan mutex (elak berulang)
+   nuget_plugin               NuGet package manager plugin (pkg restore)
+   powershell_profile_hijack  Suntik Microsoft.PowerShell_profile.ps1
+   run_key_delay_hidden       Run via cmd /c + timeout (elak AV masa boot)
+   self_update_stub           Stager versi-check + update diri
+   taskbar_pin_script         Pin skrip ke taskbar (Persisted tile)
+   upload_manifests_only      Exfil manifest projek (tak muat turun besar)
+   vscode_tasks               VS Code folderOpen task (.vscode/tasks.json)
+

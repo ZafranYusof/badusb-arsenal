@@ -1,0 +1,44 @@
+==============================================================
+KATEGORI: 10_Social  (13 payload)
+IP default: #IP#   PORT: #PORT#
+==============================================================
+
+--- beep_pattern.txt  (171 bait) ---
+Bunyi bip berkala 30s (ganggu)
+
+--- cursor_jiggle.txt  (345 bait) ---
+Gerak kursor sedikit (uji pengawasan)
+
+--- fake_error_admin.txt  (436 bait) ---
+Palsu ralat 'perlu admin' + minta UAC
+
+--- fake_login_box.txt  (913 bait) ---
+Kotak kredensial palsu (mesra korban)
+
+--- fake_login_loop.txt  (730 bait) ---
+Kotak kredensial palsu berulang 3 kali
+
+--- flash_taskbar.txt  (177 bait) ---
+Kelip ikon taskbar PowerShell
+
+--- open_browser_trap.txt  (145 bait) ---
+Buka halaman login palsu penuh (edge kiosk)
+
+--- open_decoy_doc.txt  (207 bait) ---
+Buka dokumen umpan selepas serang
+
+--- open_webcam_shots.txt  (493 bait) ---
+5 gambar webcam via ffmpeg (kalau ada)
+
+--- rename_desktop_files.txt  (242 bait) ---
+Kacau nama fail Desktop (kecil)
+
+--- shutdown_fake_progress.txt  (749 bait) ---
+PROGRESS palsu 'Jangan matikan' 60s
+
+--- speech_greeting.txt  (266 bait) ---
+TTS sapaan (SAPI) — perhatian pengguna
+
+--- toast_notification.txt  (759 bait) ---
+Toast notifikasi Windows asli (tips penipuan)
+

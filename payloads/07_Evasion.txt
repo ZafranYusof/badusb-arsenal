@@ -1,0 +1,59 @@
+==============================================================
+KATEGORI: 07_Evasion  (18 payload)
+IP default: #IP#   PORT: #PORT#
+==============================================================
+
+--- amsi_bypass_reflection.txt  (247 bait) ---
+AMSI bypass refleksi (classic)
+
+--- amsi_patch_memory.txt  (708 bait) ---
+Patch amsi.dll AmsiScanBuffer dalam memori
+
+--- applocker_bypass.txt  (333 bait) ---
+Lari dari folder AppLocker-writable
+
+--- constrained_lang_off.txt  (247 bait) ---
+Buang ConstrainedLanguage mode
+
+--- defender_exclusion.txt  (270 bait) ---
+Tambah exclusion Defender path (admin)
+
+--- defender_off.txt  (277 bait) ---
+Matikan realtime monitoring (admin)
+
+--- etw_patch.txt  (327 bait) ---
+Patch EtwEventWrite (kurang telemetri)
+
+--- execution_policy.txt  (287 bait) ---
+Longgar ExecutionPolicy 5 skop
+
+--- history_wipe.txt  (278 bait) ---
+Padam sejarah PSReadLine + Run dialog MRU
+
+--- log_wipe.txt  (153 bait) ---
+Kosongkan log Security/System/App (admin)
+
+--- lsass_minidump_ps.txt  (652 bait) ---
+MiniDump LSASS PowerShell (admin)
+
+--- mark_of_web_remove.txt  (205 bait) ---
+Buang Zone.Identifier (MOTW) dari Downloads
+
+--- powershell_v2.txt  (204 bait) ---
+Lari guna PS v2 (kurang logging)
+
+--- uac_bypass_computerdefaults.txt  (444 bait) ---
+UAC bypass computerdefaults
+
+--- uac_bypass_eventvwr.txt  (432 bait) ---
+UAC bypass eventvwr (mscfile hijack)
+
+--- uac_bypass_fodhelper.txt  (732 bait) ---
+UAC bypass FodHelper (auto-elevate)
+
+--- uac_bypass_sdclt.txt  (423 bait) ---
+UAC bypass sdclt (COM hijack)
+
+--- uac_bypass_silentcleanup.txt  (412 bait) ---
+UAC bypass SilentCleanup (schtask)
+

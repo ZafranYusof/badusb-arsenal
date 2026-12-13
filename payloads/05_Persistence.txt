@@ -1,0 +1,53 @@
+==============================================================
+KATEGORI: 05_Persistence  (16 payload)
+IP default: #IP#   PORT: #PORT#
+==============================================================
+
+--- appinit_dlls.txt  (449 bait) ---
+AppInit_DLLs (muat dalam setiap proses GUI)
+
+--- com_hijack_hkcu.txt  (479 bait) ---
+COM hijack HKCU (proses sah muat payload)
+
+--- ifeo_debugger.txt  (422 bait) ---
+IFEO debugger pada calc.exe (lari bila app dibuka)
+
+--- logon_script_gpo.txt  (479 bait) ---
+Login script per-user (admin)
+
+--- ntfs_ads_launcher.txt  (477 bait) ---
+Under-key ADS persist (sukar dibuang)
+
+--- print_processor.txt  (427 bait) ---
+Print processor registry persist (admin)
+
+--- run_key_hkcu.txt  (324 bait) ---
+Run key HKCU (tiada admin)
+
+--- run_key_hklm.txt  (341 bait) ---
+Run key HKLM (semua user, admin)
+
+--- runonce_clean.txt  (325 bait) ---
+RunOnce — jalan sekali, padam diri
+
+--- schtask_boot_system.txt  (529 bait) ---
+Task boot sebagai SYSTEM (aras tinggi)
+
+--- schtask_minute.txt  (309 bait) ---
+Task setiap 5 minit (watchdog ringkas)
+
+--- shell_startup_key.txt  (356 bait) ---
+Logon script via UserInitMprLogonScript (HKLM)
+
+--- startup_bat.txt  (271 bait) ---
+Startup .bat + attrib hidden
+
+--- startup_folder_lnk.txt  (436 bait) ---
+Drop .lnk dalam Startup user
+
+--- winlogon_shell.txt  (455 bait) ---
+Winlogon Userinit tambahan (sangat tahan, admin)
+
+--- wmi_event_subscription.txt  (1005 bait) ---
+Langganan WMI 60s (persist tak nampak)
+

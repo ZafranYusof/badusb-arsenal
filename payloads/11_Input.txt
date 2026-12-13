@@ -1,0 +1,32 @@
+==============================================================
+KATEGORI: 11_Input  (8 payload)
+IP default: #IP#   PORT: #PORT#
+==============================================================
+
+--- active_window_list.txt  (327 bait) ---
+Senarai tetingkap aktif sekarang (konteks)
+
+--- clipboard_logger.txt  (481 bait) ---
+Log clipboard berubah selama 10 minit
+CATATAN: 10 minit = 120 kitaran 5s. Tambah/mengurang ikut keperluan.
+
+--- clipboard_once.txt  (362 bait) ---
+Exfil clipboard semasa sahaja
+
+--- form_autofill_grab.txt  (728 bait) ---
+Tangkap teks borang terbuka (UIAutomation)
+
+--- keylogger_autostart.txt  (1429 bait) ---
+Keylogger + startup persist + exfil 60s
+
+--- keylogger_cs.txt  (1047 bait) ---
+Keylogger C# WH_KEYBOARD_LL (hook sebenar, tepat)
+CATATAN: Hook tulen — bukan polling. Tulis ke %TEMP%\k.txt.
+
+--- keylogger_window_title.txt  (1403 bait) ---
+Keylogger + tajuk tetingkap aktif (konteks)
+CATATAN: Rekod tajuk tetingkap sekali — lebih berguna dari sekadar teks.
+
+--- screenshot_on_click.txt  (730 bait) ---
+Screenshot setiap kali klik (30 tangkapan)
+

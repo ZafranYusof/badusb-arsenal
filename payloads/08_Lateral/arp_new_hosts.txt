@@ -1,0 +1,7 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c arp -a > %TEMP%\a.txt & type %TEMP%\a.txt
+ENTER
+ALT f4

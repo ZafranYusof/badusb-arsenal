@@ -1,0 +1,47 @@
+==============================================================
+KATEGORI: 06_Network  (14 payload)
+IP default: #IP#   PORT: #PORT#
+==============================================================
+
+--- bind_shell.txt  (483 bait) ---
+Bind shell port #PORT# (ncat IP #PORT#)
+
+--- dns_hijack.txt  (194 bait) ---
+Tukar DNS ke penyerang (admin)
+
+--- firewall_off.txt  (124 bait) ---
+Matikan firewall semua profil (admin)
+
+--- hosts_poison.txt  (231 bait) ---
+Suntik entri hosts (redirect domain)
+
+--- llmnr_poll.txt  (141 bait) ---
+Senarai responder LLMNR/NBT via ARP sweep
+
+--- outbound_socks.txt  (125 bait) ---
+Socks5 relay via ssh (perlu sshd) ?
+
+--- port_proxy.txt  (220 bait) ---
+Port proxy TCP #PORT# (relay, admin)
+
+--- rdp_backdoor_user.txt  (217 bait) ---
+Tambah user tersembunyi + RDP admin group (admin)
+
+--- rdp_enable.txt  (403 bait) ---
+Hidupkan RDP + NLA off (admin, admin)
+
+--- reverse_shell.txt  (443 bait) ---
+Reverse shell TCP PowerShell (ncat -lvnp #PORT#)
+
+--- reverse_shell_persist.txt  (501 bait) ---
+Reverse shell + loop sambung semula 30s
+
+--- smb_share_open.txt  (136 bait) ---
+Kongsi C$ + user backdoor (admin)
+
+--- vpn_rasdial.txt  (172 bait) ---
+Dial balik profil VPN tersimpan
+
+--- wireguard_copy.txt  (560 bait) ---
+Salin konfigurasi WireGuard/OpenVPN
+

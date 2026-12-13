@@ -1,0 +1,50 @@
+==============================================================
+KATEGORI: 09_Impact  (15 payload)
+IP default: #IP#   PORT: #PORT#
+==============================================================
+
+--- block_internet.txt  (183 bait) ---
+Sekat keluar internet semua profil (admin)
+
+--- concat_all_users.txt  (116 bait) ---
+Senarai semua user tempatan + kumpulan
+
+--- delete_shadow_copies.txt  (156 bait) ---
+Padam shadow copy (rantai backup putus)
+
+--- disable_services.txt  (244 bait) ---
+Matikan Defender & Update (admin)
+
+--- eula_change.txt  (239 bait) ---
+Tukar EULA logon (mesej custom)
+
+--- fake_update_screen.txt  (184 bait) ---
+Skrin 'Windows Update' palsu penuh (delay)
+
+--- hide_user_profile.txt  (278 bait) ---
+Sembunyi profil user backdoor dari skrin logon
+
+--- hostname_change.txt  (157 bait) ---
+Tukar nama host (admin, perlu reboot)
+
+--- locked_screen_msg.txt  (366 bait) ---
+Mesej legal notice sebelum logon (admin)
+
+--- password_policy_read.txt  (120 bait) ---
+Baca polisi password domain (admin)
+
+--- printer_trap.txt  (111 bait) ---
+Tukar default printer ke PDF + auto-print?
+
+--- scheduled_shutdown.txt  (120 bait) ---
+Jadual shutdown 5 minit (admin)
+
+--- time_change.txt  (119 bait) ---
+Tukar masa/zona (kacau log & MFA)
+
+--- uninstall_av_probe.txt  (222 bait) ---
+Senarai AV + produkt + status
+
+--- wallpaper_flip.txt  (730 bait) ---
+Tukar wallpaper + mesej ransom ringkas
+

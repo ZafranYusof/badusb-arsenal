@@ -1,0 +1,44 @@
+==============================================================
+KATEGORI: 04_Execution  (13 payload)
+IP default: #IP#   PORT: #PORT#
+==============================================================
+
+--- bitsadmin_download.txt  (189 bait) ---
+Bitsadmin transfer (legasi, masih jalan)
+
+--- certutil_decode.txt  (211 bait) ---
+Certutil -urlcache + decode base64
+
+--- curl_download.txt  (212 bait) ---
+Curl.exe Windows bawaan
+
+--- download_run_exe.txt  (244 bait) ---
+Muat turun & jalankan EXE senyap
+
+--- download_run_msi.txt  (276 bait) ---
+Muat turun & pasang MSI senyap
+
+--- explorer_child.txt  (313 bait) ---
+Start proses sebagai anak explorer (parent sah)
+
+--- iex_remote.txt  (180 bait) ---
+Cradle IEX — SEMUA logik server-side (s.ps1)
+
+--- mshta_hta.txt  (101 bait) ---
+Jalankan HTA remote (bypass AMSI kerap)
+
+--- regsvr32_scrobj.txt  (127 bait) ---
+Regsvr32 /i:http (Squiblydoo)
+
+--- run_buffer_shellcode.txt  (771 bait) ---
+Shellcode base64 -> VirtualAlloc -> CreateThread
+
+--- rundll32_shellcode.txt  (265 bait) ---
+Rundll32 + DLL remote
+
+--- schtasks_onelogon.txt  (315 bait) ---
+Daftar task ONLOGON jalankan stager
+
+--- wmiprvse_run.txt  (264 bait) ---
+Lari via wmic process call create (parent lain)
+

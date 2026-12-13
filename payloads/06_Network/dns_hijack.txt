@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c netsh interface ip set dns "Ethernet" static #IP# & netsh interface ip add dns
+STRING  "Ethernet" 8.8.8.8 index=2
+ENTER
+DELAY 2500
+ALT y

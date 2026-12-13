@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c netsh advfirewall firewall add rule name="BLKOUT" dir=out action=block remoteip=any
+STRING  enable=yes
+ENTER
+DELAY 2500
+ALT y

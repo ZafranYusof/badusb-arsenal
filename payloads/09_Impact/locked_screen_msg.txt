@@ -1,0 +1,11 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "$k='HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System';New-Item $k
+STRING  -Force|Out-Null;Set-ItemProperty $k LegalNoticeCaption 'IT Security';Set-ItemProperty $k
+STRING  LegalNoticeText 'Mesin ini dipantau. Hubungi pentadbir.'"
+ENTER
+DELAY 2500
+ALT y

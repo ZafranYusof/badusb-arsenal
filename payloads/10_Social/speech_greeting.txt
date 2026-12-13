@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$v=New-Object -Com SAPI.SpVoice;$v.Speak('Selamat
+STRING  kembali. Sistem sedang dikemas kini.')|Out-Null;$v.Speak('Sila jangan tutup komputer
+STRING  anda.')|Out-Null"
+ENTER

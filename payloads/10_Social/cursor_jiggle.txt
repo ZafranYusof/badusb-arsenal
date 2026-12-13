@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Add-Type -AssemblyName
+STRING  System.Windows.Forms|Out-Null;$c=[Windows.Forms.Cursor]::Position;for($i=1;$i -le
+STRING  20;$i++){[Windows.Forms.Cursor]::Position=New-Object
+STRING  Drawing.Point(($c.X+$i),($c.Y+$i));Start-Sleep -Milliseconds 80}"
+ENTER

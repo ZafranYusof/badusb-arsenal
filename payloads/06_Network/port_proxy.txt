@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c netsh interface portproxy add v4tov4 listenport=3389 connectport=3389
+STRING  connectaddress=127.0.0.1 & netsh interface portproxy show all
+ENTER
+DELAY 2500
+ALT y

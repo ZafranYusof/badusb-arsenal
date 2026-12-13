@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c for /f "tokens=1 delims= " %a in ('netsh ras show phonebook ^| findstr /i vpn') do
+STRING  rasdial %a
+ENTER
+ALT f4

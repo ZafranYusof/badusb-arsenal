@@ -1,0 +1,14 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$f=New-Object
+STRING  Windows.Forms.Form;$f.FormBorderStyle='None';$f.Size='500,150';$f.StartPosition='CenterScreen'
+STRING ;$f.TopMost=$true;$f.BackColor='#101820';$f.ShowInTaskbar=$false;$l=New-Object
+STRING  Windows.Forms.Label;$l.Text='Mengkonfigurasi Windows... JANGAN matikan
+STRING  komputer';$l.ForeColor='White';$l.Font=New-Object Drawing.Font('Segoe
+STRING  UI',14);$l.SetBounds(20,30,470,40);$f.Controls.Add($l);$p=New-Object
+STRING  Windows.Forms.ProgressBar;$p.SetBounds(20,90,460,20);$p.Maximum=60;$f.Controls.Add($p);for($i=
+STRING 0;$i
+STRING  -le 60;$i++){$p.Value=$i;[Windows.Forms.Application]::DoEvents();Start-Sleep 1};$f.Close()"
+ENTER

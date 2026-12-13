@@ -1,0 +1,7 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "for($i=1;$i -le
+STRING  6;$i++){[Console]::Beep(880,400);Start-Sleep 30}"
+ENTER

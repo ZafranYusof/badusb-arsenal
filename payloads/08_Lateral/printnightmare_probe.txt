@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Get-Service Spooler|Select
+STRING  Status,StartType;Get-PrinterDriver|Select Name;Get-ChildItem
+STRING  C:\Windows\System32\spool\drivers\x64\3 -EA 0|Select -First 10 Name,Length"
+ENTER

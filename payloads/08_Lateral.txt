@@ -1,0 +1,41 @@
+==============================================================
+KATEGORI: 08_Lateral  (12 payload)
+IP default: #IP#   PORT: #PORT#
+==============================================================
+
+--- admin_share_spray.txt  (145 bait) ---
+Cuba share admin host senarai
+
+--- arp_new_hosts.txt  (112 bait) ---
+Kesan host baru dalam segmen (arp cache)
+
+--- mapped_drives_enum.txt  (140 bait) ---
+Senarai drive terpeta + share boleh tulis
+
+--- net_use_share.txt  (142 bait) ---
+Pasang share jauh dengan kredensial
+
+--- onedrive_share_enum.txt  (376 bait) ---
+Muat turun folder Kongsi dengan saya (OneDrive)
+
+--- printnightmare_probe.txt  (277 bait) ---
+Semak print spooler + driver (PrintNightmare)
+
+--- psexec_remote.txt  (243 bait) ---
+PsExec ke host jauh (admin domain)
+
+--- pssession_invoke.txt  (321 bait) ---
+New-PSSession + Invoke-Command (PowerShell remoting)
+
+--- rdp_connect_stored.txt  (115 bait) ---
+Sambung RDP guna kredensial tersimpan (mstsc /restrictedAdmin)
+
+--- sc_remote_service.txt  (307 bait) ---
+Buat servis jauh via sc.exe
+
+--- winrs_remote.txt  (249 bait) ---
+WinRM remote shell arahan
+
+--- wmic_remote.txt  (327 bait) ---
+Wmic /node jauh (kredensial domain)
+

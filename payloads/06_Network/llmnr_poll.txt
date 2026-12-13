@@ -1,0 +1,7 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c for /L %i in (1,1,254) do @start /b ping -n 1 -w 50 192.168.1.%i > nul
+ENTER
+ALT f4

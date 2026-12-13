@@ -1,0 +1,6 @@
+uploads/
+*.zip
+_CHK/
+_D/
+_TEST/
+__pycache__/

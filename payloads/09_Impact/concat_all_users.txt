@@ -1,0 +1,7 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c net user > %TEMP%\lu.txt & type %TEMP%\lu.txt
+ENTER
+ALT f4

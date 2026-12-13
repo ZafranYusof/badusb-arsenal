@@ -1,0 +1,7 @@
+DEFAULTDELAY 20
+DELAY 1800
+GUI r
+DELAY 700
+STRING cmd /c start mstsc /v:192.168.1.50 /restrictedAdmin
+ENTER
+ALT f4
