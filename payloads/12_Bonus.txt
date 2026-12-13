@@ -1,5 +1,5 @@
 ==============================================================
-KATEGORI: 12_Bonus  (11 payload)
+KATEGORI: 12_Bonus  (12 payload)
 IP default: #IP#   PORT: #PORT#
 ==============================================================
 
@@ -30,8 +30,12 @@ Stager versi-check + update diri
 --- taskbar_pin_script.txt  (222 bait) ---
 Pin skrip ke taskbar (Persisted tile)
 
---- upload_manifests_only.txt  (483 bait) ---
+--- upload_manifests_only.txt  (1171 bait) ---
 Exfil manifest projek (tak muat turun besar)
+
+--- upload_manifests_only_discord.txt  (1172 bait) ---
+Exfil manifest projek (tak muat turun besar) [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
 
 --- vscode_tasks.txt  (607 bait) ---
 VS Code folderOpen task (.vscode/tasks.json)

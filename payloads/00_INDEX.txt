@@ -1,44 +1,65 @@
-BADUSB PAYLOAD LIBRARY  —  153 payload / 12 kategori
+BADUSB PAYLOAD LIBRARY  —  182 payload / 12 kategori
 ==============================================================
 
 EDIT: #IP# -> IP penyerang, #PORT# -> port listener
 Guna: cari-ganti 2 nilai ni sebelum flash.
 
-01_Recon.txt  (9)
+01_Recon.txt  (14)
    domain_trust_recon         Domain, DC, trust, GPO (admin)
    env_dump                   Variable persekitaran penuh (path, token, SDK)
+   env_dump_discord           Variable persekitaran penuh (path, token, SDK) [DISCORD SIPHON]
    installed_apps             Senarai aplikasi terpasang (cari software bernilai)
+   installed_apps_discord     Senarai aplikasi terpasang (cari software bernilai) [DISCORD SIPHON]
    local_admins               Senarai admin tempatan + kumpulan RDP
    network_map                ARP, route, DNS, port listen, share
+   network_map_discord        ARP, route, DNS, port listen, share [DISCORD SIPHON]
    processes_services         Proses berjalan + perkhidmatan auto-start
    recent_files               50 fail terkini dibuka (petunjuk kerja user)
+   recent_files_discord       50 fail terkini dibuka (petunjuk kerja user) [DISCORD SIPHON]
    sysinfo                    Profile host (OS, CPU, RAM, disk, user, AV)
    usb_history                Rekod USB dipasang (cari backup & kunci)
+   usb_history_discord        Rekod USB dipasang (cari backup & kunci) [DISCORD SIPHON]
 
-02_Credential.txt  (12)
+02_Credential.txt  (20)
    bitlocker_keys             Kunci pemulihan BitLocker + status (admin)
+   bitlocker_keys_discord     Kunci pemulihan BitLocker + status (admin) [DISCORD SIPHON]
    browser_passwords          Chrome/Edge/Brave/Firefox: Login Data + Local State + logins.json + key4.db
    cloud_cli_tokens           Token AWS / Azure / GCP / gh / npm / docker
+   cloud_cli_tokens_discord   Token AWS / Azure / GCP / gh / npm / docker [DISCORD SIPHON]
    cmdkey_dump                Simpan kredensial Credential Manager sahaja
+   cmdkey_dump_discord        Simpan kredensial Credential Manager sahaja [DISCORD SIPHON]
    dpapi_masterkeys           Master key DPAPI user (nyahsulit fail .pfx/.rdp)
+   dpapi_masterkeys_discord   Master key DPAPI user (nyahsulit fail .pfx/.rdp) [DISCORD SIPHON]
    ntlm_hash_dump             Dump hash SAM/SECURITY/CACHE (perlu admin, offline crack)
    rdp_autologon              Sejarah RDP, autologon, kredensial tersimpan (admin)
+   rdp_autologon_discord      Sejarah RDP, autologon, kredensial tersimpan (admin) [DISCORD SIPHON]
    saved_sessions_tokens      Cookie + Local Storage (sesi web tanpa password)
    ssh_gpg_keys               Kunci SSH, known_hosts, gpg, config
+   ssh_gpg_keys_discord       Kunci SSH, known_hosts, gpg, config [DISCORD SIPHON]
    vault_credentials          Fail kredensial: .git-credentials, sftp.json, id_rsa, *.kdbx
    vpn_phonebook              Profil VPN + PBK (pulih guna rasdial)
+   vpn_phonebook_discord      Profil VPN + PBK (pulih guna rasdial) [DISCORD SIPHON]
    wifi_profiles              Semua profil WiFi + kunci plaintext
+   wifi_profiles_discord      Semua profil WiFi + kunci plaintext [DISCORD SIPHON]
 
-03_Exfil.txt  (12)
+03_Exfil.txt  (20)
    code_repos                 Projek dalaman: git repo, node_modules skip, .env
+   code_repos_discord         Projek dalaman: git repo, node_modules skip, .env [DISCORD SIPHON]
    desktop_snapshot           Desktop + Documents + Downloads (recursive, cap 100MB)
-   discord_webhook_exfil      Exfil guna webhook Discord (tiada server)
+   desktop_snapshot_discord   Desktop + Documents + Downloads (recursive, cap 100MB) [DISCORD SIPHON]
+   discord_webhook_exfil      Dokumen -> webhook Discord (sifar server)
+   discord_webhook_exfil_discord Dokumen -> webhook Discord (sifar server) [DISCORD SIPHON]
    documents                  Dokumen dalam Desktop/Documents/Downloads (<20MB)
    email_export               Dump profil Outlook + OST/PST path (admin)
+   email_export_discord       Dump profil Outlook + OST/PST path (admin) [DISCORD SIPHON]
    excel_financial            Buku kerja Excel/CSV sahaja (audit kewangan)
+   excel_financial_discord    Buku kerja Excel/CSV sahaja (audit kewangan) [DISCORD SIPHON]
    minus_desktop_mirror       Salinan penuh Desktop (semua fail, tanpa tapisan)
+   minus_desktop_mirror_discord Salinan penuh Desktop (semua fail, tanpa tapisan) [DISCORD SIPHON]
    onedrive_datamirror        Manifest OneDrive + senarai semua fail awan
+   onedrive_datamirror_discord Manifest OneDrive + senarai semua fail awan [DISCORD SIPHON]
    outlook_pst_copy           Salin fail .ost/.pst (mail penuh)
+   outlook_pst_copy_discord   Salin fail .ost/.pst (mail penuh) [DISCORD SIPHON]
    screenshot                 Screenshot skrin penuh sekarang
    screenshot_loop            10 screenshot setiap 5 saat
    single_file                Exfil satu fail tertentu (tukar path)
@@ -76,7 +97,7 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    winlogon_shell             Winlogon Userinit tambahan (sangat tahan, admin)
    wmi_event_subscription     Langganan WMI 60s (persist tak nampak)
 
-06_Network.txt  (14)
+06_Network.txt  (15)
    bind_shell                 Bind shell port #PORT# (ncat IP #PORT#)
    dns_hijack                 Tukar DNS ke penyerang (admin)
    firewall_off               Matikan firewall semua profil (admin)
@@ -91,6 +112,7 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    smb_share_open             Kongsi C$ + user backdoor (admin)
    vpn_rasdial                Dial balik profil VPN tersimpan
    wireguard_copy             Salin konfigurasi WireGuard/OpenVPN
+   wireguard_copy_discord     Salin konfigurasi WireGuard/OpenVPN [DISCORD SIPHON]
 
 07_Evasion.txt  (18)
    amsi_bypass_reflection     AMSI bypass refleksi (classic)
@@ -112,12 +134,13 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    uac_bypass_sdclt           UAC bypass sdclt (COM hijack)
    uac_bypass_silentcleanup   UAC bypass SilentCleanup (schtask)
 
-08_Lateral.txt  (12)
+08_Lateral.txt  (13)
    admin_share_spray          Cuba share admin host senarai
    arp_new_hosts              Kesan host baru dalam segmen (arp cache)
    mapped_drives_enum         Senarai drive terpeta + share boleh tulis
    net_use_share              Pasang share jauh dengan kredensial
    onedrive_share_enum        Muat turun folder Kongsi dengan saya (OneDrive)
+   onedrive_share_enum_discord Muat turun folder Kongsi dengan saya (OneDrive) [DISCORD SIPHON]
    printnightmare_probe       Semak print spooler + driver (PrintNightmare)
    psexec_remote              PsExec ke host jauh (admin domain)
    pssession_invoke           New-PSSession + Invoke-Command (PowerShell remoting)
@@ -143,32 +166,37 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    uninstall_av_probe         Senarai AV + produkt + status
    wallpaper_flip             Tukar wallpaper + mesej ransom ringkas
 
-10_Social.txt  (13)
+10_Social.txt  (15)
    beep_pattern               Bunyi bip berkala 30s (ganggu)
    cursor_jiggle              Gerak kursor sedikit (uji pengawasan)
    fake_error_admin           Palsu ralat 'perlu admin' + minta UAC
    fake_login_box             Kotak kredensial palsu (mesra korban)
+   fake_login_box_discord     Kotak kredensial palsu (mesra korban) [DISCORD SIPHON]
    fake_login_loop            Kotak kredensial palsu berulang 3 kali
    flash_taskbar              Kelip ikon taskbar PowerShell
    open_browser_trap          Buka halaman login palsu penuh (edge kiosk)
    open_decoy_doc             Buka dokumen umpan selepas serang
    open_webcam_shots          5 gambar webcam via ffmpeg (kalau ada)
+   open_webcam_shots_discord  5 gambar webcam via ffmpeg (kalau ada) [DISCORD SIPHON]
    rename_desktop_files       Kacau nama fail Desktop (kecil)
    shutdown_fake_progress     PROGRESS palsu 'Jangan matikan' 60s
    speech_greeting            TTS sapaan (SAPI) — perhatian pengguna
    toast_notification         Toast notifikasi Windows asli (tips penipuan)
 
-11_Input.txt  (8)
+11_Input.txt  (11)
    active_window_list         Senarai tetingkap aktif sekarang (konteks)
    clipboard_logger           Log clipboard berubah selama 10 minit
+   clipboard_logger_discord   Log clipboard berubah selama 10 minit [DISCORD SIPHON]
    clipboard_once             Exfil clipboard semasa sahaja
+   clipboard_once_discord     Exfil clipboard semasa sahaja [DISCORD SIPHON]
    form_autofill_grab         Tangkap teks borang terbuka (UIAutomation)
+   form_autofill_grab_discord Tangkap teks borang terbuka (UIAutomation) [DISCORD SIPHON]
    keylogger_autostart        Keylogger + startup persist + exfil 60s
    keylogger_cs               Keylogger C# WH_KEYBOARD_LL (hook sebenar, tepat)
    keylogger_window_title     Keylogger + tajuk tetingkap aktif (konteks)
    screenshot_on_click        Screenshot setiap kali klik (30 tangkapan)
 
-12_Bonus.txt  (11)
+12_Bonus.txt  (12)
    cleanup_self               Padam artefak + jejak selepas jalan
    excel_addin                Excel PERSONAL.XLSB (makro auto — perlu langkah)
    git_hook_global            Git core.hooksPath global (setiap commit)
@@ -179,5 +207,6 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
    self_update_stub           Stager versi-check + update diri
    taskbar_pin_script         Pin skrip ke taskbar (Persisted tile)
    upload_manifests_only      Exfil manifest projek (tak muat turun besar)
+   upload_manifests_only_discord Exfil manifest projek (tak muat turun besar) [DISCORD SIPHON]
    vscode_tasks               VS Code folderOpen task (.vscode/tasks.json)
 

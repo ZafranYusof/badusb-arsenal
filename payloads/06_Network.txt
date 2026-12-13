@@ -1,5 +1,5 @@
 ==============================================================
-KATEGORI: 06_Network  (14 payload)
+KATEGORI: 06_Network  (15 payload)
 IP default: #IP#   PORT: #PORT#
 ==============================================================
 
@@ -42,6 +42,10 @@ Kongsi C$ + user backdoor (admin)
 --- vpn_rasdial.txt  (172 bait) ---
 Dial balik profil VPN tersimpan
 
---- wireguard_copy.txt  (560 bait) ---
+--- wireguard_copy.txt  (1248 bait) ---
 Salin konfigurasi WireGuard/OpenVPN
+
+--- wireguard_copy_discord.txt  (1249 bait) ---
+Salin konfigurasi WireGuard/OpenVPN [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
 

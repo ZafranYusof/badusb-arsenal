@@ -1,41 +1,73 @@
 ==============================================================
-KATEGORI: 03_Exfil  (12 payload)
+KATEGORI: 03_Exfil  (20 payload)
 IP default: #IP#   PORT: #PORT#
 ==============================================================
 
---- code_repos.txt  (460 bait) ---
+--- code_repos.txt  (1156 bait) ---
 Projek dalaman: git repo, node_modules skip, .env
 
---- desktop_snapshot.txt  (535 bait) ---
+--- code_repos_discord.txt  (1157 bait) ---
+Projek dalaman: git repo, node_modules skip, .env [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
+
+--- desktop_snapshot.txt  (1223 bait) ---
 Desktop + Documents + Downloads (recursive, cap 100MB)
 
---- discord_webhook_exfil.txt  (451 bait) ---
-Exfil guna webhook Discord (tiada server)
+--- desktop_snapshot_discord.txt  (1224 bait) ---
+Desktop + Documents + Downloads (recursive, cap 100MB) [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
+
+--- discord_webhook_exfil.txt  (1110 bait) ---
+Dokumen -> webhook Discord (sifar server)
+
+--- discord_webhook_exfil_discord.txt  (1111 bait) ---
+Dokumen -> webhook Discord (sifar server) [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
 
 --- documents.txt  (619 bait) ---
 Dokumen dalam Desktop/Documents/Downloads (<20MB)
 
---- email_export.txt  (479 bait) ---
+--- email_export.txt  (1175 bait) ---
 Dump profil Outlook + OST/PST path (admin)
 
---- excel_financial.txt  (438 bait) ---
+--- email_export_discord.txt  (1176 bait) ---
+Dump profil Outlook + OST/PST path (admin) [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
+
+--- excel_financial.txt  (1142 bait) ---
 Buku kerja Excel/CSV sahaja (audit kewangan)
 
---- minus_desktop_mirror.txt  (368 bait) ---
+--- excel_financial_discord.txt  (1143 bait) ---
+Buku kerja Excel/CSV sahaja (audit kewangan) [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
+
+--- minus_desktop_mirror.txt  (1064 bait) ---
 Salinan penuh Desktop (semua fail, tanpa tapisan)
 
---- onedrive_datamirror.txt  (440 bait) ---
+--- minus_desktop_mirror_discord.txt  (1065 bait) ---
+Salinan penuh Desktop (semua fail, tanpa tapisan) [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
+
+--- onedrive_datamirror.txt  (1136 bait) ---
 Manifest OneDrive + senarai semua fail awan
 
---- outlook_pst_copy.txt  (329 bait) ---
+--- onedrive_datamirror_discord.txt  (1137 bait) ---
+Manifest OneDrive + senarai semua fail awan [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
+
+--- outlook_pst_copy.txt  (1025 bait) ---
 Salin fail .ost/.pst (mail penuh)
 
---- screenshot.txt  (513 bait) ---
+--- outlook_pst_copy_discord.txt  (1026 bait) ---
+Salin fail .ost/.pst (mail penuh) [DISCORD SIPHON]
+CATATAN: Hantar ke webhook Discord, bukan server
+
+--- screenshot.txt  (1218 bait) ---
 Screenshot skrin penuh sekarang
 
---- screenshot_loop.txt  (602 bait) ---
+--- screenshot_loop.txt  (1283 bait) ---
 10 screenshot setiap 5 saat
 
---- single_file.txt  (252 bait) ---
+--- single_file.txt  (948 bait) ---
 Exfil satu fail tertentu (tukar path)
 

