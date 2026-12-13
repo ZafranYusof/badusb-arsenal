@@ -8,6 +8,9 @@ A curated, syntax-verified payload library for MalDuino, Rubber Ducky, Flipper Z
 Every payload runs on **stock Windows binaries** — no compiled droppers, no Python, no `pip install`,
 no setup on the target box. Plug in, fire, done.
 
+Exfil runs either to your own listener **or straight to a Discord webhook** — no VPS, no port
+forwarding, nothing to host. Every exfil payload ships in both flavours.
+
 [![Payloads](https://img.shields.io/badge/payloads-195-black?style=flat-square)](payloads/00_INDEX.txt)
 [![Sinks](https://img.shields.io/badge/sinks-http%20%7C%20discord-blueviolet?style=flat-square)](#-two-exfil-backends--pick-one)
 [![Categories](https://img.shields.io/badge/categories-12-black?style=flat-square)](#-category-map)
