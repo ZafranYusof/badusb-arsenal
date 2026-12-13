@@ -50,8 +50,8 @@ Guna: cari-ganti 2 nilai ni sebelum flash.
 03_Exfil.txt  (20)
    code_repos                 Fail konfig projek (.env/package.json) + manifest senarai
    code_repos_discord         Fail konfig projek (.env/package.json) + manifest senarai [DISCORD SIPHON]
-   desktop_snapshot           Desktop + Documents + Downloads (recursive, cap 100MB)
-   desktop_snapshot_discord   Desktop + Documents + Downloads (recursive, cap 100MB) [DISCORD SIPHON]
+   desktop_snapshot           Desktop + Documents + Downloads (recursive, cap 20MB/fail)
+   desktop_snapshot_discord   Desktop + Documents + Downloads (recursive, cap 20MB/fail) [DISCORD SIPHON]
    discord_webhook_exfil      Dokumen -> webhook Discord (sifar server)
    discord_webhook_exfil_discord Dokumen -> webhook Discord (sifar server) [DISCORD SIPHON]
    documents                  Dokumen dalam Desktop/Documents/Downloads (<20MB)

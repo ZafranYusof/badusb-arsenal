@@ -10,11 +10,11 @@ Fail konfig projek (.env/package.json) + manifest senarai
 Fail konfig projek (.env/package.json) + manifest senarai [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
---- desktop_snapshot.txt  (1407 bait) ---
-Desktop + Documents + Downloads (recursive, cap 100MB)
+--- desktop_snapshot.txt  (1588 bait) ---
+Desktop + Documents + Downloads (recursive, cap 20MB/fail)
 
---- desktop_snapshot_discord.txt  (1408 bait) ---
-Desktop + Documents + Downloads (recursive, cap 100MB) [DISCORD SIPHON]
+--- desktop_snapshot_discord.txt  (1589 bait) ---
+Desktop + Documents + Downloads (recursive, cap 20MB/fail) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
 --- discord_webhook_exfil.txt  (1303 bait) ---
@@ -24,7 +24,7 @@ Dokumen -> webhook Discord (sifar server)
 Dokumen -> webhook Discord (sifar server) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
---- documents.txt  (619 bait) ---
+--- documents.txt  (712 bait) ---
 Dokumen dalam Desktop/Documents/Downloads (<20MB)
 
 --- email_export.txt  (1427 bait) ---
@@ -41,10 +41,10 @@ Spreadsheet/CSV + manifest senarai fail
 Spreadsheet/CSV + manifest senarai fail [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
---- minus_desktop_mirror.txt  (1246 bait) ---
+--- minus_desktop_mirror.txt  (1485 bait) ---
 Salinan penuh Desktop (semua fail, tanpa tapisan)
 
---- minus_desktop_mirror_discord.txt  (1247 bait) ---
+--- minus_desktop_mirror_discord.txt  (1486 bait) ---
 Salinan penuh Desktop (semua fail, tanpa tapisan) [DISCORD SIPHON]
 CATATAN: Hantar ke webhook Discord, bukan server
 
